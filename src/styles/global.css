@@ -595,10 +595,24 @@ footer[id] {
 .hero h1 .hl::after {
   content: '';
   position: absolute;
+  left: 0;
+  bottom: 0.06em;
+  z-index: -1;
+  width: 0.6em;
+  height: 0.16em;
+  border-radius: 2px;
+  background: var(--green);
+}
+
+/* Matching dash at the far end of the phrase: the underline reads as two
+   short green marks instead of one continuous bar under the words. */
+.hero h1 .hl::before {
+  content: '';
+  position: absolute;
   right: 0;
   bottom: 0.06em;
-  left: 0;
   z-index: -1;
+  width: 0.6em;
   height: 0.16em;
   border-radius: 2px;
   background: var(--green);
@@ -2374,7 +2388,7 @@ a.contact-item:hover .ci-value {
   }
 
   .hero h1 {
-    font-size: clamp(2.02rem, 9.8vw, 2.7rem);
+    font-size: clamp(1.75rem, 8vw, 2.4rem);
     letter-spacing: -0.03em;
   }
 
