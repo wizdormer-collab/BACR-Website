@@ -1075,6 +1075,9 @@ blockquote.pull {
   min-width: 0;
 }
 
+/* The badge is outlined for every step. It used to fill the first one navy
+   and outline the rest (a "current step" marker), but nothing on the page
+   ever advances, so 01 just looked broken. */
 .process-num {
   display: inline-flex;
   align-items: center;
@@ -1082,19 +1085,14 @@ blockquote.pull {
   width: 32px;
   height: 32px;
   margin-bottom: 14px;
+  border: 1px solid var(--line-strong);
   border-radius: 50%;
-  background: var(--navy);
-  color: #fff;
+  background: #fff;
+  color: var(--navy);
   font-family: var(--font-display);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.06em;
-}
-
-.process-step:nth-child(n + 2) .process-num {
-  border: 1px solid var(--line-strong);
-  background: #fff;
-  color: var(--navy);
 }
 
 .process-step h3 {
@@ -1688,6 +1686,7 @@ blockquote.coord-quote {
   counter-increment: step;
 }
 
+/* Same as the process badges: outlined throughout, no "first step" fill. */
 .tl-num {
   display: inline-flex;
   align-items: center;
@@ -1695,19 +1694,14 @@ blockquote.coord-quote {
   width: 32px;
   height: 32px;
   margin-bottom: 14px;
+  border: 1px solid var(--line-strong);
   border-radius: 50%;
-  background: var(--navy);
-  color: #fff;
+  background: #fff;
+  color: var(--navy);
   font-family: var(--font-display);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.06em;
-}
-
-.tl-item:nth-child(n + 2) .tl-num {
-  border: 1px solid var(--line-strong);
-  background: #fff;
-  color: var(--navy);
 }
 
 .tl-num::before {
