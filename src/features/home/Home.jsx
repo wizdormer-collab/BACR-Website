@@ -246,12 +246,13 @@ function HowItWorksSection() {
   return (
     <section className="section" id="process">
       <div className="container">
+        {/* The intro paragraph was cut from the landing page; the headline
+            now stands alone, so the row no longer needs a second column. */}
         <div className="process-intro">
           <div>
             <span className="kicker">{howItWorks.kicker}</span>
             <h2>{howItWorks.headline}</h2>
           </div>
-          <p>{howItWorks.intro}</p>
         </div>
 
         <ol className="process-grid">
