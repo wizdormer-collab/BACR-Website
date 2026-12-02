@@ -24,13 +24,16 @@ import coordinatorPhoto from '../../assets/home/care-coordinator.webp'
 const TRUST_ICONS = ['users', 'clipboard', 'activity']
 
 function Headline() {
-  // The green bar sits on "around you" — the promise the headline lands on.
-  const [before, after] = hero.headline.split('around you')
+  // "coordinated around you" carries the brand green — the promise the
+  // headline lands on. The copy stays the single source of truth; this
+  // only marks where the accent goes.
+  // The period rides with the phrase so the punctuation is green too.
+  const [before, after] = hero.headline.split('coordinated around you.')
   if (after === undefined) return <h1>{hero.headline}</h1>
   return (
     <h1>
       {before}
-      <span className="hl">around you</span>
+      <span className="hl">coordinated around you.</span>
       {after}
     </h1>
   )

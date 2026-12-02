@@ -586,24 +586,12 @@ footer[id] {
   text-wrap: balance;
 }
 
+/* The accent is the green words themselves: "coordinated around you" is
+   painted in the brand green. Deliberate call — bright green on white is
+   ~1.8:1 contrast, below the WCAG 3:1 large-text floor — chosen for the
+   logo-faithful look. No underline, bar or dot remains. */
 .hero h1 .hl {
-  position: relative;
-  z-index: 0;
-  white-space: nowrap;
-}
-
-/* A single green dot under the "u" of "you" — the span's right edge —
-   instead of a line: just a touch of green on the headline. */
-.hero h1 .hl::after {
-  content: '';
-  position: absolute;
-  right: 0.18em;
-  bottom: 0.04em;
-  z-index: -1;
-  width: 0.16em;
-  height: 0.16em;
-  border-radius: 50%;
-  background: var(--green);
+  color: var(--green);
 }
 
 .hero p.lead {
@@ -2378,10 +2366,6 @@ a.contact-item:hover .ci-value {
   .hero h1 {
     font-size: clamp(1.9rem, 8.9vw, 2.55rem);
     letter-spacing: -0.03em;
-  }
-
-  .hero h1 .hl {
-    white-space: normal;
   }
 
   .hero p.lead {

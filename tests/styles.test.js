@@ -67,7 +67,8 @@ describe('buttons keep their own foregrounds', () => {
 describe('Calm Clinic home art direction', () => {
   it('the hero pairs one large headline with one consultation portrait', () => {
     expect(block('\\.hero h1')).toMatch(/font-size:\s*clamp\(2\.3rem/)
-    expect(block('\\.hero h1 \\.hl::after')).toMatch(/background:\s*var\(--green\)/)
+    // The accent moved from an underline bar to the words themselves.
+    expect(block('\\.hero h1 \\.hl')).toMatch(/color:\s*var\(--green\)/)
     expect(block('\\.hero-photo')).toMatch(/aspect-ratio:\s*4\s*\/\s*5/)
     expect(block('\\.hero-photo img')).toMatch(/object-fit:\s*cover/)
   })
