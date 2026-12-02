@@ -2390,16 +2390,15 @@ a.contact-item:hover .ci-value {
     width: 100%;
   }
 
-  .hero-photo {
-    aspect-ratio: 4 / 5;
-  }
-
+  /* No 4/5 re-assert here: phones inherit the 16/10 crop from the 960px
+     band — a 438px portrait ate the first screenful. With a shorter photo
+     the quote card stops floating on it (it would cover half the picture)
+     and sits below as its own card. */
   .hero-quote {
-    right: 14px;
-    bottom: 14px;
-    left: 14px;
+    position: static;
+    margin-top: 14px;
     max-width: none;
-    padding: 14px 16px;
+    padding: 16px 18px;
   }
 
   .hero-quote strong {
@@ -2442,11 +2441,15 @@ a.contact-item:hover .ci-value {
 
   blockquote.pull {
     max-width: none;
+    margin-top: 22px;
+    margin-bottom: 18px;
   }
 
   .principle {
     grid-template-columns: 36px minmax(0, 1fr);
     gap: 12px;
+    padding-top: 16px;
+    padding-bottom: 16px;
   }
 
   .services-head {
@@ -2500,7 +2503,7 @@ a.contact-item:hover .ci-value {
   }
 
   .coord-photo {
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 16 / 10;
   }
 
   .coord-card {
@@ -2511,6 +2514,7 @@ a.contact-item:hover .ci-value {
   .referrers-inner {
     grid-template-columns: 1fr;
     gap: 18px;
+    padding-block: 56px;
   }
 
   .referrers-inner .btn {
@@ -2663,6 +2667,7 @@ a.contact-item:hover .ci-value {
   .card p.card-sublabel {
     font-size: 13.5px;
     line-height: 1.5;
+    letter-spacing: 0.09em;
   }
 
   /* Actions, inline links and menu rows. */
@@ -2697,6 +2702,28 @@ a.contact-item:hover .ci-value {
   .quote strong {
     font-size: 13px;
     line-height: 1.5;
+  }
+
+  /* Wide uppercase tracking reads as shouting at phone width. */
+  .kicker,
+  .conditions-label {
+    letter-spacing: 0.1em;
+    margin-bottom: 10px;
+  }
+
+  /* Contact-info labels missed the earlier micro-label floor: 10.5px
+     uppercase on a phone. Same 13px floor, same tighter tracking. */
+  .ci-label {
+    font-size: 13px;
+    letter-spacing: 0.1em;
+  }
+
+  /* Decorative ordinals, but they are still rendered type: the audit bar
+     is 12.5px and these sat under it. */
+  .principle-num,
+  .service-num,
+  .process-num {
+    font-size: 12.5px;
   }
 
   .photo-tag {
@@ -2762,15 +2789,37 @@ a.contact-item:hover .ci-value {
     top: 20px;
   }
 
+  /* Service cards: the four identical "Book an Assessment" links made the
+     grid read like a form — one action at the section end instead (the
+     closing CTA band), and the bullets tighten into a plain list. */
+  .services-index-grid .card-link {
+    display: none;
+  }
+
+  .services-index-grid .list-check-sm li {
+    padding-top: 9px;
+    padding-bottom: 9px;
+    border-bottom: 0;
+  }
+
+  .services-index-grid .list-check-sm li::before {
+    top: 17px;
+  }
+
   .conditions-list,
   .disciplines,
   .chip-grid {
     gap: 10px;
   }
 
-  .grid,
+  .grid {
+    gap: 24px;
+  }
+
+  /* One rhythm: every band breathes 56px on a phone, like .section. */
   .team-inner {
     gap: 24px;
+    padding-block: 56px;
   }
 
   .faq-item summary {
@@ -2784,7 +2833,7 @@ a.contact-item:hover .ci-value {
   }
 
   .cta-inner {
-    padding-block: 58px;
+    padding-block: 56px;
   }
 }
 
