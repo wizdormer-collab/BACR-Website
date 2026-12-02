@@ -13,6 +13,9 @@
   --green: #00e24b;
   --indigo-dark: #4238c9;
   --green-dark: #00c943;
+  /* Green that works as text on white: ~3.4:1, clears the WCAG 3:1
+     large-text floor that #00e24b (1.8:1) misses. */
+  --green-ink: #00a133;
 
   /* Neutrals */
   --ink: #111827;
@@ -586,12 +589,12 @@ footer[id] {
   text-wrap: balance;
 }
 
-/* The accent is the green words themselves: "coordinated around you" is
-   painted in the brand green. Deliberate call — bright green on white is
-   ~1.8:1 contrast, below the WCAG 3:1 large-text floor — chosen for the
-   logo-faithful look. No underline, bar or dot remains. */
+/* The accent is the green words themselves: "coordinated around you." is
+   painted in --green-ink — the brand green darkened until it clears the
+   3:1 large-text contrast floor on white (the raw #00e24b sits at
+   ~1.8:1 and pulls accessibility to 96). No underline, bar or dot. */
 .hero h1 .hl {
-  color: var(--green);
+  color: var(--green-ink);
 }
 
 .hero p.lead {
