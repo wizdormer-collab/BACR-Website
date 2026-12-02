@@ -2367,7 +2367,7 @@ a.contact-item:hover .ci-value {
   }
 
   .hero h1 {
-    font-size: clamp(1.9rem, 8.9vw, 2.55rem);
+    font-size: clamp(1.75rem, 7.7vw, 2.3rem);
     letter-spacing: -0.03em;
   }
 
@@ -2428,15 +2428,17 @@ a.contact-item:hover .ci-value {
   }
 
   .section-head h2 {
-    font-size: clamp(1.55rem, 7.2vw, 2rem);
+    font-size: clamp(1.4rem, 6.15vw, 1.85rem);
   }
 
   .section-head p {
     font-size: 16px;
   }
 
-  .about-copy h2 {
-    font-size: clamp(1.6rem, 7.4vw, 2rem);
+  .about-copy h2,
+  .process-intro h2,
+  .coord-body h2 {
+    font-size: clamp(1.4rem, 6.15vw, 1.85rem);
   }
 
   blockquote.pull {
@@ -2494,7 +2496,7 @@ a.contact-item:hover .ci-value {
   }
 
   .audience-body h3 {
-    font-size: clamp(1.4rem, 6.6vw, 1.8rem);
+    font-size: clamp(1.3rem, 5.4vw, 1.65rem);
   }
 
   .mini-list {
@@ -2564,12 +2566,16 @@ a.contact-item:hover .ci-value {
   }
 
   .page-hero-inner h1 {
-    font-size: clamp(1.95rem, 9.4vw, 2.5rem);
+    font-size: clamp(1.75rem, 7.7vw, 2.3rem);
   }
 
   .page-hero-inner .lead {
     margin-top: 16px;
     font-size: 16px;
+  }
+
+  .cta h2 {
+    font-size: clamp(1.55rem, 6.4vw, 2.1rem);
   }
 
   .audience-body > p,
@@ -2827,9 +2833,14 @@ a.contact-item:hover .ci-value {
     padding-bottom: 20px;
   }
 
+  .mnav-panel {
+    width: min(280px, calc(100vw - 2 * var(--gutter)));
+    padding: 8px;
+  }
+
   .mnav-link {
-    padding-top: 13px;
-    padding-bottom: 13px;
+    padding-top: 8px;
+    padding-bottom: 8px;
   }
 
   .cta-inner {
