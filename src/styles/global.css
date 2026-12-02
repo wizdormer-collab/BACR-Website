@@ -592,29 +592,17 @@ footer[id] {
   white-space: nowrap;
 }
 
+/* A single green dot under the "u" of "you" — the span's right edge —
+   instead of a line: just a touch of green on the headline. */
 .hero h1 .hl::after {
   content: '';
   position: absolute;
-  left: 0;
-  bottom: 0.06em;
+  right: 0.18em;
+  bottom: 0.04em;
   z-index: -1;
-  width: 0.6em;
+  width: 0.16em;
   height: 0.16em;
-  border-radius: 2px;
-  background: var(--green);
-}
-
-/* Matching dash at the far end of the phrase: the underline reads as two
-   short green marks instead of one continuous bar under the words. */
-.hero h1 .hl::before {
-  content: '';
-  position: absolute;
-  right: 0;
-  bottom: 0.06em;
-  z-index: -1;
-  width: 0.6em;
-  height: 0.16em;
-  border-radius: 2px;
+  border-radius: 50%;
   background: var(--green);
 }
 
@@ -2388,7 +2376,7 @@ a.contact-item:hover .ci-value {
   }
 
   .hero h1 {
-    font-size: clamp(1.75rem, 8vw, 2.4rem);
+    font-size: clamp(1.9rem, 8.9vw, 2.55rem);
     letter-spacing: -0.03em;
   }
 
