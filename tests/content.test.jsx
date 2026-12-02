@@ -52,10 +52,14 @@ describe('PRD fidelity — content that must be present', () => {
   it('puts the About link directly under the home pull quote', () => {
     const home = render('/')
     const about = home.slice(home.indexOf('id="about"'))
-    const quote = about.indexOf('One patient. One coordinated journey.')
+    // The quote renders on two lines — "One patient." then "One coordinated
+    // journey." — so match the halves rather than the whole sentence.
+    const quote = about.indexOf('One patient.')
+    const rest = about.indexOf('One coordinated journey.')
     const link = about.indexOf('Learn more about BACR')
     expect(quote).toBeGreaterThan(-1)
-    expect(link).toBeGreaterThan(quote)
+    expect(rest).toBeGreaterThan(quote)
+    expect(link).toBeGreaterThan(rest)
     // Nothing from the right-hand principles column should sit between them.
     expect(about.slice(quote, link)).not.toContain('class="principles"')
     expect(about.slice(quote, link + 'Learn more about BACR'.length)).toMatch(/href="[^"]*\/about"/)

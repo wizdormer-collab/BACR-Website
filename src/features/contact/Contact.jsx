@@ -38,7 +38,7 @@ export default function Contact() {
       <section className="section">
         <div className="container">
           <div className="contact-grid">
-            <div>
+            <div className="contact-main">
               <div className="section-head">
                 <span className="kicker">{brand.short}</span>
                 <h2>{brand.name}</h2>

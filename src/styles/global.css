@@ -2584,8 +2584,33 @@ a.contact-item:hover .ci-value {
     font-size: 16px;
   }
 
-  .contact-list {
-    margin-top: 20px;
+  /* The map card carries the address but sat ~874px down — a full screen
+     below the fold — because the contact column above it runs 549px tall.
+     `display: contents` unwraps that column so the grid's children order
+     directly: heading, address row, map, holding notice, actions. The grid
+     gap goes to 0 because the rhythm now comes from the items' own margins
+     (section-head 34px, map 34px, notice and actions keep their inline
+     18/22px), and the map sorts ahead of the notice and buttons. */
+  .contact-grid {
+    gap: 0;
+  }
+
+  .contact-main {
+    display: contents;
+  }
+
+  .contact-grid .contact-list {
+    margin-top: 0;
+  }
+
+  .contact-grid .map-frame {
+    order: 1;
+    margin-top: 34px;
+  }
+
+  .contact-grid .notice,
+  .contact-grid .hero-actions {
+    order: 2;
   }
 
   .map-frame,

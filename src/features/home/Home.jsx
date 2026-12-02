@@ -39,6 +39,23 @@ function Headline() {
   )
 }
 
+// The PRD pull quote is two sentences; the second gets its own line so it
+// reads as the payoff rather than a wrapped continuation ("...One coordinated
+// / journey."). Same treatment as the hero note — the break derives from the
+// copy, so the data stays the single source of truth.
+function PullQuote() {
+  const text = doneDifferently.pullQuote
+  const brk = text.indexOf('. ')
+  if (brk === -1) return <>{text}</>
+  return (
+    <>
+      {text.slice(0, brk + 2)}
+      <br />
+      {text.slice(brk + 2)}
+    </>
+  )
+}
+
 function Hero() {
   // The PRD note is two sentences; the second gets its own line so it reads
   // as the payoff rather than a wrapped continuation. The break derives from
@@ -92,7 +109,9 @@ function Hero() {
           </figure>
           <div className="hero-quote">
             <span>{approach.kicker}</span>
-            <strong>{doneDifferently.pullQuote}</strong>
+            <strong>
+              <PullQuote />
+            </strong>
           </div>
           <p className="hero-index">Bodija · Ibadan</p>
         </div>
@@ -128,7 +147,9 @@ function DoneDifferently() {
           {doneDifferently.paragraphs.map((text) => (
             <p key={text.slice(0, 24)}>{text}</p>
           ))}
-          <blockquote className="pull">{doneDifferently.pullQuote}</blockquote>
+          <blockquote className="pull">
+            <PullQuote />
+          </blockquote>
           <Link to="/about" className="text-link">
             Learn more about BACR <span aria-hidden="true">→</span>
           </Link>
