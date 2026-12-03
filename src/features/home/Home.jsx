@@ -13,7 +13,6 @@ import {
   children,
   adults,
   careCoordinator,
-  team,
   referrers,
 } from '../../data/site.js'
 import heroPhoto from '../../assets/home/hero-consultation.webp'
@@ -144,7 +143,9 @@ function DoneDifferently() {
         <div className="about-copy">
           <span className="kicker">{doneDifferently.kicker}</span>
           <h2>{doneDifferently.headline}</h2>
-          {doneDifferently.paragraphs.map((text) => (
+          {/* The long whole-person paragraph is the /about page's to make;
+              home keeps only the short line that sets up the pull quote. */}
+          {doneDifferently.paragraphs.slice(1).map((text) => (
             <p key={text.slice(0, 24)}>{text}</p>
           ))}
           <blockquote className="pull">
@@ -170,25 +171,6 @@ function DoneDifferently() {
             ))}
           </div>
         </div>
-      </div>
-    </section>
-  )
-}
-
-function TeamBand() {
-  return (
-    <section className="team-band" id="team">
-      <div className="container team-inner">
-        <div>
-          <span className="kicker">{team.kicker}</span>
-          <h2>{team.headline}</h2>
-          <p>{team.intro}</p>
-        </div>
-        <ul className="disciplines">
-          {team.items.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
       </div>
     </section>
   )
@@ -345,9 +327,9 @@ function CareCoordinator() {
         <div className="coord-body">
           <span className="kicker">{careCoordinator.kicker}</span>
           <h2>{careCoordinator.headline}</h2>
-          {careCoordinator.paragraphs.map((text) => (
-            <p key={text.slice(0, 24)}>{text}</p>
-          ))}
+          {/* The two intro paragraphs ship on /how-it-works; the home band
+              goes straight to the list so it reads as a summary, not a
+              repeat of that page. */}
           <ul className="check">
             {careCoordinator.items.slice(0, 6).map((item) => (
               <li key={item}>{item}</li>
@@ -388,13 +370,18 @@ function ReferrersStrip() {
 export default function Home() {
   usePageTitle(null)
 
+  // The homepage used to restate most of the site in nav order — about,
+  // team, services, how-it-works, children/adults, referrers — which left
+  // the services a screen and a half below the fold. Services now lead so
+  // "what we do" answers the hero directly; the team band is gone (/team
+  // exists); and the two sections that mostly duplicate a subpage keep
+  // only what the tests and the PRD pin.
   return (
     <>
       <Hero />
+      <ServicesSection />
       <TrustStrip />
       <DoneDifferently />
-      <TeamBand />
-      <ServicesSection />
       <HowItWorksSection />
       <AudiencesSection />
       <CareCoordinator />

@@ -900,54 +900,6 @@ blockquote.pull {
   line-height: 1.6;
 }
 
-/* ---------- Team band ---------- */
-.team-band {
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  background: #fff;
-}
-
-.team-inner {
-  display: grid;
-  /* Fixed rather than fractional: the discipline chips wrap into three rows
-     (478 / 502 / 433 px) whose widths come from their labels, and 520px is
-     the column width where all three fill evenly — a fractional column leaves
-     a dead pocket under the two shorter rows at some viewport widths. */
-  grid-template-columns: minmax(0, 1fr) 520px;
-  align-items: center;
-  gap: clamp(24px, 5vw, 64px);
-  padding-block: clamp(32px, 4vw, 46px);
-}
-
-.team-inner h2 {
-  margin-bottom: 8px;
-  font-size: clamp(1.35rem, 2.2vw, 1.8rem);
-  text-wrap: balance;
-}
-
-.team-inner p {
-  max-width: 46ch;
-  color: var(--muted);
-  font-size: 13.5px;
-}
-
-.disciplines {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.disciplines li {
-  padding: 7px 11px;
-  border: 1px solid var(--line-strong);
-  border-radius: 4px;
-  background: #fff;
-  color: var(--body);
-  font-size: 12.5px;
-  font-weight: 500;
-  line-height: 1.3;
-}
-
 /* ---------- Services list (home) ---------- */
 .services-head {
   display: flex;
@@ -2255,11 +2207,6 @@ a.contact-item:hover .ci-value {
     grid-template-columns: 1fr;
   }
 
-  .team-inner {
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
-
   /* Ten chips: two even columns of five rather than three-plus-a-straggler. */
   .conditions-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2657,7 +2604,6 @@ a.contact-item:hover .ci-value {
   /* Body copy: the 16px floor. */
   .hero-note,
   .hero-location,
-  .team-inner p,
   .process-step p,
   .tl-item p,
   .mini-list li,
@@ -2753,7 +2699,6 @@ a.contact-item:hover .ci-value {
 
   /* Chips and pills: 14.5px keeps the two-column chip lists legible. */
   .conditions-list li,
-  .disciplines li,
   .chip,
   .chip-lg {
     font-size: 14.5px;
@@ -2827,19 +2772,12 @@ a.contact-item:hover .ci-value {
   }
 
   .conditions-list,
-  .disciplines,
   .chip-grid {
     gap: 10px;
   }
 
   .grid {
     gap: 24px;
-  }
-
-  /* One rhythm: every band breathes 56px on a phone, like .section. */
-  .team-inner {
-    gap: 24px;
-    padding-block: 56px;
   }
 
   .faq-item summary {
