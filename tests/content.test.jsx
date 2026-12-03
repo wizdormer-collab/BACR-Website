@@ -7,7 +7,9 @@ describe('PRD fidelity — content that must be present', () => {
   it('opens the home page on the PRD headline', () => {
     const home = render('/')
     expect(home).toContain('Rehabilitation, coordinated around you.')
-    expect(home).toContain("You don't have to know which specialist you need.")
+    // The hero note was cut by request — it must not creep back.
+    expect(home).not.toContain("You don't have to know which specialist you need.")
+    expect(home).not.toContain('We help you find the right path.')
   })
 
   it('lists the five PRD rehabilitation services', () => {

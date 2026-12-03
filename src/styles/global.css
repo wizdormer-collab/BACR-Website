@@ -602,15 +602,6 @@ footer[id] {
   margin-bottom: 13px;
 }
 
-.hero-note {
-  max-width: 49ch;
-  margin: 20px 0 28px;
-  padding: 2px 0 2px 15px;
-  border-left: 2px solid var(--green);
-  color: var(--muted);
-  font-size: 14.5px;
-}
-
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
@@ -2202,11 +2193,6 @@ a.contact-item:hover .ci-value {
     font-size: 16px;
   }
 
-  .hero-note {
-    margin-top: 18px;
-    font-size: 13.5px;
-  }
-
   .hero-actions {
     display: grid;
     grid-template-columns: 1fr;
@@ -2468,7 +2454,6 @@ a.contact-item:hover .ci-value {
      rhythm further down opens up to match the larger type. ---- */
 
   /* Body copy: the 16px floor. */
-  .hero-note,
   .hero-location,
   .process-step p,
   .tl-item p,

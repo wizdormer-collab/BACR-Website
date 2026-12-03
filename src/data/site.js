@@ -24,7 +24,6 @@ export const hero = {
     'Bodija Advanced Centre for Rehabilitation (BACR) is a multidisciplinary rehabilitation centre providing specialised, coordinated care for children and adults.',
     'We bring together experienced rehabilitation professionals to understand your needs, develop the right plan and help you make meaningful progress towards greater function, independence and participation.',
   ],
-  note: "You don't have to know which specialist you need. We help you find the right path.",
   primaryCta: { label: 'Book an Assessment', to: '/book' },
   secondaryCta: { label: 'Contact BACR', to: '/contact' },
   trust: [

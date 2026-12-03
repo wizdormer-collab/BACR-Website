@@ -40,8 +40,8 @@ function Headline() {
 
 // The PRD pull quote is two sentences; the second gets its own line so it
 // reads as the payoff rather than a wrapped continuation ("...One coordinated
-// / journey."). Same treatment as the hero note — the break derives from the
-// copy, so the data stays the single source of truth.
+// / journey."). The break derives from the copy, so the data stays the
+// single source of truth.
 function PullQuote() {
   const text = doneDifferently.pullQuote
   const brk = text.indexOf('. ')
@@ -56,10 +56,6 @@ function PullQuote() {
 }
 
 function Hero() {
-  // The PRD note is two sentences; the second gets its own line so it reads
-  // as the payoff rather than a wrapped continuation. The break derives from
-  // the copy — the data stays the single source of truth.
-  const noteBreak = hero.note.indexOf('. ')
   return (
     <section className="hero">
       <div className="container hero-grid">
@@ -74,17 +70,6 @@ function Hero() {
               {text}
             </p>
           ))}
-          <p className="hero-note">
-            {noteBreak === -1 ? (
-              hero.note
-            ) : (
-              <>
-                {hero.note.slice(0, noteBreak + 2)}
-                <br />
-                {hero.note.slice(noteBreak + 2)}
-              </>
-            )}
-          </p>
           <div className="hero-actions">
             <Link to={hero.primaryCta.to} className="btn btn-primary">
               {hero.primaryCta.label}
