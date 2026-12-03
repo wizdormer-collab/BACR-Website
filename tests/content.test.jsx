@@ -49,20 +49,18 @@ describe('PRD fidelity — content that must be present', () => {
     expect(html).toContain('faq__item')
   })
 
-  it('puts the About link directly under the home pull quote', () => {
+  it('drops the "done differently" block from the home page', () => {
     const home = render('/')
-    const about = home.slice(home.indexOf('id="about"'))
-    // The quote renders on two lines — "One patient." then "One coordinated
-    // journey." — so match the halves rather than the whole sentence.
-    const quote = about.indexOf('One patient.')
-    const rest = about.indexOf('One coordinated journey.')
-    const link = about.indexOf('Learn more about BACR')
-    expect(quote).toBeGreaterThan(-1)
-    expect(rest).toBeGreaterThan(quote)
-    expect(link).toBeGreaterThan(rest)
-    // Nothing from the right-hand principles column should sit between them.
-    expect(about.slice(quote, link)).not.toContain('class="principles"')
-    expect(about.slice(quote, link + 'Learn more about BACR'.length)).toMatch(/href="[^"]*\/about"/)
+    // The whole band — kicker, headline, pull quote, About link and the
+    // four principles — is gone by request; it duplicated /about.
+    expect(home).not.toContain('Rehabilitation, Done Differently.')
+    expect(home).not.toContain('Rehabilitation is more than a series of therapy sessions.')
+    expect(home).not.toContain('class="principles"')
+    expect(home).not.toContain('Learn more about BACR')
+    // The approach itself still lives on /about; only home dropped it.
+    const about = render('/about')
+    expect(about).toContain('Safety')
+    expect(about).toContain('Individualisation')
   })
 
   it('shows the holding state when no contact details are configured', () => {
@@ -168,17 +166,6 @@ describe('home art direction — Calm Clinic structure', () => {
     // The old side-scroller is gone for good.
     expect(home).not.toContain('service-track')
     expect(home).not.toContain('Show previous service')
-  })
-
-  it('keeps the four approach principles in the About column', () => {
-    const home = render('/')
-    expect(home).toContain('class="principles"')
-    expect(home.match(/class="principle"/g) || []).toHaveLength(4)
-    for (const title of ['Safety', 'Coordination', 'Individualisation', 'Measurement']) {
-      expect(home).toContain(title)
-    }
-    expect(home).not.toContain('hero-panel')
-    expect(home).not.toContain('04 principles')
   })
 
   it('uses labelled, honestly-attributed placeholder photography', () => {

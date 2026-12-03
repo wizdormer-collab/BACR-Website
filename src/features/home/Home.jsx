@@ -136,46 +136,6 @@ function TrustStrip() {
   )
 }
 
-function DoneDifferently() {
-  return (
-    <section className="section" id="about">
-      <div className="container about-grid">
-        <div className="about-copy">
-          <span className="kicker">{doneDifferently.kicker}</span>
-          <h2>{doneDifferently.headline}</h2>
-          {/* The long whole-person paragraph is the /about page's to make;
-              home keeps only the short line that sets up the pull quote. */}
-          {doneDifferently.paragraphs.slice(1).map((text) => (
-            <p key={text.slice(0, 24)}>{text}</p>
-          ))}
-          <blockquote className="pull">
-            <PullQuote />
-          </blockquote>
-          <Link to="/about" className="text-link">
-            Learn more about BACR <span aria-hidden="true">→</span>
-          </Link>
-        </div>
-
-        <div className="about-principles">
-          <div className="principles">
-            {approach.principles.map((item, i) => (
-              <div key={item.title} className="principle">
-                <span className="principle-num" aria-hidden="true">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <div>
-                  <h3>{item.title}</h3>
-                  <p>{item.text}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  )
-}
-
 function ServicesSection() {
   return (
     <section className="section section-alt" id="services">
@@ -381,7 +341,6 @@ export default function Home() {
       <Hero />
       <ServicesSection />
       <TrustStrip />
-      <DoneDifferently />
       <HowItWorksSection />
       <AudiencesSection />
       <CareCoordinator />

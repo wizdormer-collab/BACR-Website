@@ -102,12 +102,6 @@ describe('Calm Clinic home art direction', () => {
     expect(css).not.toContain('process-list')
   })
 
-  it('the About column keeps its quote and principles in separate tracks', () => {
-    expect(block('\\.about-grid')).toMatch(/grid-template-columns:/)
-    expect(block('blockquote\\.pull')).toMatch(/border-left:\s*3px solid var\(--green\)/)
-    expect(block('\\.principles')).toMatch(/border-top:\s*1px solid var\(--line-strong\)/)
-  })
-
   it('drops decorative SVG artwork from the stylesheet', () => {
     const home = readFileSync(path.join(ROOT, 'src/features/home/Home.jsx'), 'utf8')
     expect(home).not.toContain('AudienceArt')
