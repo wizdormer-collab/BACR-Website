@@ -151,11 +151,10 @@ function ServicesSection() {
         </div>
 
         <div className="service-list">
-          {services.items.map((service, i) => (
+          {/* No ordinals: services aren't a sequence, and the process
+              section already owns the numbered-list treatment. */}
+          {services.items.map((service) => (
             <article className="service-row" key={service.slug}>
-              <span className="service-num" aria-hidden="true">
-                {String(i + 1).padStart(2, '0')}
-              </span>
               <div>
                 <h3>{service.title}</h3>
                 <p>{service.text}</p>
@@ -246,12 +245,11 @@ function AudiencesSection() {
             <div className="audience-body">
               <span className="kicker">{data.kicker}</span>
               <h3>{data.headline}</h3>
+              {/* The condition tick list duplicated the "areas of support"
+                  chips under Services — same conditions, second showing.
+                  The chips are the single home for them now; /children and
+                  /adults still render the full list. */}
               <p>{data.paragraphs[0]}</p>
-              <ul className="mini-list">
-                {data.items.slice(0, 6).map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
               <Link to={data.exploreCta.to} className="btn btn-outline">
                 {data.exploreCta.label}
               </Link>

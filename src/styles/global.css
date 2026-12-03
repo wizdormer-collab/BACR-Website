@@ -848,9 +848,6 @@ footer[id] {
 }
 
 .service-row {
-  display: grid;
-  grid-template-columns: 52px minmax(0, 1fr);
-  gap: 20px;
   padding: 24px 0;
   border-bottom: 1px solid var(--line);
   transition: background 0.18s, padding 0.18s;
@@ -860,15 +857,6 @@ footer[id] {
   padding-right: 14px;
   padding-left: 14px;
   background: #fafbff;
-}
-
-.service-num {
-  padding-top: 5px;
-  color: var(--indigo);
-  font-family: var(--font-display);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
 }
 
 .service-row h3 {
@@ -1032,32 +1020,6 @@ footer[id] {
   margin-bottom: 16px;
   color: var(--body);
   font-size: 15.5px;
-}
-
-.mini-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px 20px;
-  margin-bottom: 24px;
-}
-
-.mini-list li {
-  position: relative;
-  padding-left: 16px;
-  color: var(--muted);
-  font-size: 13.5px;
-  line-height: 1.5;
-}
-
-.mini-list li::before {
-  content: '';
-  position: absolute;
-  top: 0.55em;
-  left: 0;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--green);
 }
 
 /* ---------- Care coordinator ---------- */
@@ -2311,12 +2273,6 @@ a.contact-item:hover .ci-value {
     gap: 14px;
   }
 
-  .service-row {
-    grid-template-columns: 38px minmax(0, 1fr);
-    gap: 12px;
-    padding: 24px 0;
-  }
-
   .service-row:hover {
     padding-right: 0;
     padding-left: 0;
@@ -2348,11 +2304,6 @@ a.contact-item:hover .ci-value {
 
   .audience-body h3 {
     font-size: clamp(1.3rem, 5.4vw, 1.65rem);
-  }
-
-  .mini-list {
-    grid-template-columns: 1fr;
-    gap: 14px;
   }
 
   .coord-photo {
@@ -2521,7 +2472,6 @@ a.contact-item:hover .ci-value {
   .hero-location,
   .process-step p,
   .tl-item p,
-  .mini-list li,
   .check li,
   .list-check li,
   .list-check-sm li,
@@ -2600,11 +2550,9 @@ a.contact-item:hover .ci-value {
 
   /* Decorative ordinals, but they are still rendered type: the audit bar
      is 12.5px and these sat under it. */
-  .service-num,
   .process-num {
     font-size: 12.5px;
   }
-
   .photo-tag {
     padding: 8px 12px;
     font-size: 12.5px;

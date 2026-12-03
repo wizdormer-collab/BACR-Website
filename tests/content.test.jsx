@@ -158,11 +158,13 @@ describe('PRD fidelity — content that must NOT be present', () => {
 })
 
 describe('home art direction — Calm Clinic structure', () => {
-  it('renders the five services as a numbered editorial list', () => {
+  it('renders the five services as an editorial list', () => {
     const home = render('/')
     expect(home).toContain('service-list')
     expect(home.match(/class="service-row"/g) || []).toHaveLength(5)
-    expect(home.match(/class="service-num"/g) || []).toHaveLength(5)
+    // No ordinals: services aren't a sequence, and the process section
+    // already owns the numbered treatment.
+    expect(home.match(/class="service-num"/g) || []).toHaveLength(0)
     // The old side-scroller is gone for good.
     expect(home).not.toContain('service-track')
     expect(home).not.toContain('Show previous service')

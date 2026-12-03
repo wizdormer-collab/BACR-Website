@@ -81,10 +81,12 @@ describe('Calm Clinic home art direction', () => {
     expect(css).not.toContain('approach-row')
   })
 
-  it('services are a numbered editorial list, not a side-scroller', () => {
+  it('services are a plain editorial list, not a side-scroller', () => {
     expect(block('\\.service-list')).toMatch(/border-top:\s*1px solid var\(--line-strong\)/)
-    expect(block('\\.service-row')).toMatch(/grid-template-columns:\s*52px/)
-    expect(block('\\.service-num')).toMatch(/font-family:\s*var\(--font-display\)/)
+    // No ordinal gutter — the row flows as one column now.
+    expect(block('\\.service-row')).not.toMatch(/grid-template-columns:\s*52px/)
+    expect(css).not.toContain('service-num')
+    expect(css).not.toContain('mini-list')
     expect(css).not.toContain('service-track')
     expect(css).not.toContain('scroll-snap-type')
   })
