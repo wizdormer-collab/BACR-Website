@@ -148,7 +148,10 @@ function ServicesSection() {
           ))}
         </div>
 
-        <div className="conditions" id="conditions">
+        {/* One framed panel rather than loose pills on the grey band —
+            reuses the site's flat .card surface (no links inside, so the
+            card hover-lift never arms). */}
+        <div className="conditions card" id="conditions">
           <span className="conditions-label">Areas of support</span>
           <ul className="conditions-list">
             {supportedConditions.map((item) => (

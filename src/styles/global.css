@@ -148,7 +148,8 @@ p {
 }
 
 section[id],
-footer[id] {
+footer[id],
+.conditions {
   scroll-margin-top: 96px;
 }
 
@@ -882,25 +883,34 @@ footer[id] {
 }
 
 .conditions-list {
-  /* Equal grid cells instead of a ragged flex wrap: five columns on desktop
-     is exactly two tidy rows, and the ten chips share aligned columns. */
+  /* Columns size to their content (~240px fits the longest condition on
+     one line), so items flow 4/3/2-up as the card narrows without ever
+     wrapping into ragged centred pills. min() guards sub-324px viewports
+     where the card inner drops under the 240px floor. */
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 12px 28px;
 }
 
 .conditions-list li {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 7px 10px;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  background: #fff;
+  position: relative;
+  padding-left: 18px;
   color: var(--body);
-  font-size: 12.5px;
-  line-height: 1.3;
-  text-align: center;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Brand-green marker instead of a box: the item text carries the meaning,
+   the dot only gives the eye a rail to run down. */
+.conditions-list li::before {
+  content: '';
+  position: absolute;
+  top: 0.5em;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
 }
 
 /* ---------- Process ---------- */
@@ -2089,11 +2099,6 @@ a.contact-item:hover .ci-value {
     grid-template-columns: 1fr;
   }
 
-  /* Ten chips: two even columns of five rather than three-plus-a-straggler. */
-  .conditions-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .process-grid,
   .timeline {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2617,7 +2622,6 @@ a.contact-item:hover .ci-value {
     top: 17px;
   }
 
-  .conditions-list,
   .chip-grid {
     gap: 10px;
   }
