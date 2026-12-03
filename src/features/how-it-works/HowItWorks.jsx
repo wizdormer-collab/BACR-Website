@@ -74,16 +74,27 @@ export default function HowItWorks() {
         </div>
       </section>
 
+      {/* Split layout here so the page stops reading as four identical
+          head > list > closing blocks in a row. */}
       <section className="section">
         <div className="container">
-          <div className="section-head">
-            <span className="kicker">{rehabPlan.kicker}</span>
-            <h2>{rehabPlan.headline}</h2>
-            <p>{rehabPlan.intro}</p>
+          <div className="split">
+            <div className="section-head" style={{ marginBottom: 0 }}>
+              <span className="kicker">{rehabPlan.kicker}</span>
+              <h2>{rehabPlan.headline}</h2>
+              <p>{rehabPlan.intro}</p>
+            </div>
+
+            <div>
+              <span className="kicker">{rehabPlan.listLabel}</span>
+              <ul className="list-check">
+                {rehabPlan.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
           </div>
 
-          <span className="kicker">{rehabPlan.listLabel}</span>
-          <TwoColumnList items={rehabPlan.items} />
           <p className="center text-muted" style={{ marginTop: 26 }}>
             <strong>{rehabPlan.closing}</strong>
           </p>
@@ -92,7 +103,7 @@ export default function HowItWorks() {
 
       <section className="section section-alt">
         <div className="container">
-          <div className="section-head">
+          <div className="section-head center">
             <span className="kicker">{measuring.kicker}</span>
             <h2>{measuring.headline}</h2>
             {measuring.paragraphs.map((text) => (

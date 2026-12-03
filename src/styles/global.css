@@ -818,8 +818,17 @@ footer[id],
   align-items: center;
 }
 
+/* /about: let both columns run full height and pin the goal quote to the
+   bottom, so the short logo column no longer leaves a dead corner. */
 .split--top {
-  align-items: start;
+  align-items: stretch;
+}
+.split--top > div {
+  display: flex;
+  flex-direction: column;
+}
+.split--top .quote {
+  margin-top: auto;
 }
 
 /* ---------- Services list (home) ---------- */
@@ -1321,13 +1330,14 @@ blockquote.coord-quote {
   max-width: 34ch;
 }
 
+/* Sentence case, not shouting: these labels used to render 10.5px all-caps
+   across three lines. Now a calm 13px lead-in to each list. */
 .card-sublabel {
-  margin-top: 16px;
+  margin-top: 18px;
   color: var(--muted);
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
 }
 
 .card-note {
@@ -1361,6 +1371,15 @@ blockquote.coord-quote {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: clamp(18px, 2.4vw, 24px);
+}
+
+/* Five cards: the last (odd) card spans two columns so the final row fills
+   instead of leaving a hole — 2-up from 584px, 3-up from 888px (the 1160px
+   container can never fit four 280px columns, so 3-up is the desktop max). */
+@media (min-width: 584px) {
+  .services-index-grid > .card:last-child:nth-child(odd) {
+    grid-column: span 2;
+  }
 }
 
 .icon-tile {
@@ -1565,6 +1584,13 @@ blockquote.coord-quote {
   grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
   align-items: start;
   gap: clamp(32px, 5vw, 60px);
+}
+
+/* /book: the short contact card follows the long form instead of leaving a
+   dead column. Inert once the grid stacks to one column on phones. */
+.book-aside {
+  position: sticky;
+  top: 96px;
 }
 
 .contact-list {
@@ -2487,7 +2513,7 @@ a.contact-item:hover .ci-value {
   .card p.card-sublabel {
     font-size: 13.5px;
     line-height: 1.5;
-    letter-spacing: 0.09em;
+    letter-spacing: 0.01em;
   }
 
   /* Actions, inline links and menu rows. */

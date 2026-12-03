@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import PageHero from '../../components/PageHero.jsx'
 import CtaBand from '../../components/CtaBand.jsx'
 import Icon from '../../components/Icon.jsx'
-import { team, multidisciplinary } from '../../data/site.js'
+import { team } from '../../data/site.js'
 
 const DISCIPLINE_ICONS = {
   Physiotherapy: 'activity',
@@ -27,15 +27,14 @@ export default function Team() {
         subtitle={team.intro}
       />
 
+      {/* The old section-head here repeated /services verbatim — headline,
+          paragraphs and note. What only the team page has is the roster, so
+          the chips (labelled with team's own listLabel) carry the section. */}
       <section className="section">
         <div className="container">
-          <div className="section-head center">
-            <span className="kicker">{multidisciplinary.kicker}</span>
-            <h2>{multidisciplinary.headline}</h2>
-            {multidisciplinary.paragraphs.slice(0, 2).map((text) => (
-              <p key={text.slice(0, 24)}>{text}</p>
-            ))}
-          </div>
+          <p className="text-muted center" style={{ maxWidth: 720, margin: '0 auto 26px' }}>
+            {team.listLabel}
+          </p>
 
           <div className="center">
             <div className="chip-grid">
@@ -48,11 +47,7 @@ export default function Team() {
             </div>
           </div>
 
-          <p className="text-muted center" style={{ maxWidth: 780, margin: '30px auto 26px' }}>
-            {multidisciplinary.note}
-          </p>
-
-          <p className="center" style={{ marginBottom: 0 }}>
+          <p className="center" style={{ margin: '32px auto 0' }}>
             <Link to="/services" className="btn btn-outline">
               How our services fit together
             </Link>

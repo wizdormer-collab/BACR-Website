@@ -128,10 +128,10 @@ export default function Book() {
 
       <section className="section">
         <div className="container contact-grid">
-          <div>
+          <div className="book-aside">
             <div className="section-head">
-              <span className="kicker">{contact.headline}</span>
-              <h2>{brand.name}</h2>
+              <span className="kicker">{brand.short}</span>
+              <h2>{contact.headline}</h2>
               <p>{contact.holdingNote}</p>
             </div>
 

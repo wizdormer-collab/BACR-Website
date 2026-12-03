@@ -21,8 +21,11 @@ export const hero = {
   eyebrow: 'Bodija Advanced Centre for Rehabilitation',
   headline: 'Rehabilitation, coordinated around you.',
   paragraphs: [
-    'Bodija Advanced Centre for Rehabilitation (BACR) is a multidisciplinary rehabilitation centre providing specialised, coordinated care for children and adults.',
-    'We bring together experienced rehabilitation professionals to understand your needs, develop the right plan and help you make meaningful progress towards greater function, independence and participation.',
+    // Opens like a welcome, not a directory entry: locality first, plain
+    // words for "multidisciplinary", no acronym definition (the full name
+    // lives in the header, footer and About page).
+    'BACR is a rehabilitation centre in Bodija, Ibadan, where specialists work together to care for children and adults.',
+    'We bring together experienced professionals who listen to your needs, build the right plan around them, and help you make meaningful progress towards greater function, independence and participation.',
   ],
   primaryCta: { label: 'Book an Assessment', to: '/book' },
   secondaryCta: { label: 'Contact BACR', to: '/contact' },
@@ -49,14 +52,14 @@ export const approach = {
   paragraphs: [
     'Many rehabilitation needs cross professional boundaries.',
     'A child may need support with communication, behaviour and motor development. An adult recovering from neurological injury may need physiotherapy, occupational therapy and communication rehabilitation.',
-    'At BACR, these needs do not have to be managed separately.',
-    'Our multidisciplinary approach allows the right professionals to work together around the patient.',
+    'At BACR, you don’t have to manage them on your own.',
+    'Our multidisciplinary approach brings the right professionals together around you.',
     'Our model is built around four principles:',
   ],
   principles: [
     {
       title: 'Safety',
-      text: 'We identify risks early and ensure that patients receive appropriate clinical attention.',
+      text: 'We identify risks early and make sure patients get the right clinical attention.',
     },
     {
       title: 'Coordination',
@@ -64,7 +67,7 @@ export const approach = {
     },
     {
       title: 'Individualisation',
-      text: 'Your rehabilitation programme is built around your goals, abilities and circumstances.',
+      text: 'We build your rehabilitation programme around your goals, abilities and circumstances.',
     },
     {
       title: 'Measurement',
@@ -85,19 +88,19 @@ export const howItWorks = {
     },
     {
       title: 'Assess',
-      text: 'We determine what needs to be assessed and connect you with the appropriate clinical professionals.',
+      text: 'We work out what needs assessing and connect you with the right clinical professionals.',
     },
     {
       title: 'Plan',
-      text: 'Your findings are brought together to develop a rehabilitation plan based on your needs and priorities.',
+      text: 'We bring your findings together to build a plan around your needs and priorities.',
     },
     {
       title: 'Rehabilitate',
-      text: 'Our clinicians deliver structured, goal-directed rehabilitation tailored to the individual.',
+      text: 'Our clinicians deliver structured, goal-directed rehabilitation tailored to you.',
     },
     {
       title: 'Measure & Review',
-      text: 'Progress is monitored throughout your rehabilitation. Your programme can be adjusted as your needs change.',
+      text: 'We track your progress throughout and adjust your programme as your needs change.',
     },
   ],
 }
@@ -206,7 +209,7 @@ export const children = {
   paragraphs: [
     'Every child develops differently. When concerns arise, understanding what is happening early can make a meaningful difference.',
     'BACR provides coordinated rehabilitation for children with developmental, communication, behavioural, physical, sensory and functional needs.',
-    'We work with children and families to understand strengths, identify areas requiring support and develop practical goals for progress.',
+    'We work with children and families to understand strengths, spot where support is needed and set practical goals.',
   ],
   listLabel: 'We can support children with:',
   items: [
@@ -229,7 +232,7 @@ export const adults = {
   headline: 'Supporting recovery, independence and participation.',
   paragraphs: [
     'Illness, injury, neurological conditions and other health challenges can affect how a person moves, communicates, thinks, works and participates in everyday life.',
-    'BACR provides coordinated rehabilitation designed around the individual\u2019s goals and functional needs.',
+    'BACR provides coordinated rehabilitation designed around your goals and functional needs.',
   ],
   listLabel: 'We support adults experiencing:',
   items: [
@@ -250,12 +253,12 @@ export const careCoordinator = {
   headline: 'Someone is keeping the whole picture in view.',
   paragraphs: [
     'When your rehabilitation involves more than one professional, coordination matters.',
-    'At BACR, our Clinical Case Coordination model helps connect the different parts of your rehabilitation journey.',
+    'At BACR, our Clinical Case Coordination model helps keep the different parts of your rehabilitation journey connected.',
   ],
-  listLabel: 'Your Clinical Case Coordinator helps to:',
+  listLabel: 'Your Clinical Case Coordinator helps you to:',
   items: [
     'Understand your initial concerns',
-    'Guide you to the appropriate clinical pathway',
+    'Guide you to the right clinical pathway',
     'Coordinate assessments and appointments',
     'Connect the professionals involved in your care',
     'Help keep your rehabilitation plan on track',
@@ -264,7 +267,7 @@ export const careCoordinator = {
     'Support communication with you and your family',
     'Coordinate discharge and follow-up',
   ],
-  note: 'Your clinicians remain responsible for clinical assessment and treatment decisions.',
+  note: 'Your clinicians remain responsible for all clinical assessments and treatment decisions.',
   quote: 'The clinicians own the clinical care. The coordinator keeps the journey connected.',
 }
 
@@ -285,13 +288,13 @@ export const multidisciplinary = {
     'Psychological Support',
     'Medical & Rehabilitation Oversight',
   ],
-  note: "The team works around the patient's goals rather than expecting the patient to navigate separate services independently.",
+  note: 'The team works around the patient’s goals — no one should have to navigate separate services alone.',
 }
 
 export const rehabPlan = {
   kicker: 'Your Rehabilitation Plan',
   headline: 'A plan built around what matters.',
-  intro: 'Following assessment, your rehabilitation programme is structured around your individual needs.',
+  intro: 'After assessment, we structure your rehabilitation programme around your individual needs.',
   listLabel: 'Your plan may define:',
   items: [
     'Your main rehabilitation goals',
@@ -313,7 +316,7 @@ export const measuring = {
   paragraphs: [
     'We believe rehabilitation should be purposeful and measurable.',
     'Rather than simply counting therapy sessions, we look at meaningful changes in function and participation.',
-    "Depending on the individual's needs, we may monitor:",
+    "Depending on your needs, we may monitor:",
   ],
   items: [
     'Functional ability',
@@ -326,15 +329,15 @@ export const measuring = {
     'Listening and communication',
     'Patient and family goals',
   ],
-  closing: 'Progress is reviewed regularly so that rehabilitation remains focused on what matters.',
+  closing: 'We review progress regularly so rehabilitation stays focused on what matters.',
 }
 
 export const safety = {
   kicker: 'Safety First',
   headline: 'Good rehabilitation begins with safe care.',
   paragraphs: [
-    'Before rehabilitation progresses, we consider clinical risk, complexity and whether additional medical or specialist input is required.',
-    'Where a concern falls outside the appropriate rehabilitation pathway, we help ensure that the patient receives the right escalation or referral.',
+    'Before your rehabilitation progresses, we consider clinical risk and complexity, and whether additional medical or specialist input is required.',
+    'If a concern falls outside the right pathway, we make sure you get the right escalation or referral.',
   ],
   closing: 'Your safety comes before treatment.',
 }
@@ -361,9 +364,9 @@ export const about = {
   kicker: 'About BACR',
   headline: 'Advancing rehabilitation through coordinated care.',
   paragraphs: [
-    'Bodija Advanced Centre for Rehabilitation was established to provide a different kind of rehabilitation experience — one where clinical expertise, coordination and measurable outcomes come together.',
+    'BACR was founded to offer a different kind of rehabilitation experience — one where clinical expertise, coordination and measurable outcomes come together.',
     'We believe people should not have to navigate fragmented rehabilitation systems on their own.',
-    'BACR brings together multidisciplinary expertise within a structured clinical model designed around the individual.',
+    'BACR brings multidisciplinary expertise together in a structured clinical model built around you.',
   ],
   goalLabel: 'Our goal is simple:',
   goal: 'To help people achieve greater function, independence and participation through safe, coordinated and purposeful rehabilitation.',
@@ -377,14 +380,14 @@ export const referrers = {
     'We provide structured rehabilitation pathways with multidisciplinary coordination, clinical documentation and ongoing communication where appropriate.',
   ],
   headline2: 'Refer a patient to BACR',
-  text: 'If you are unsure which rehabilitation discipline is most appropriate, you can refer the patient to BACR for clinical triage and pathway determination.',
+  text: 'Not sure which discipline is right? Refer the patient to BACR — we’ll assess their needs and determine the most appropriate pathway.',
 }
 
 export const team = {
   kicker: 'Our Team',
   headline: 'Different disciplines. One patient.',
   intro:
-    'BACR brings together professionals across rehabilitation and related areas, working within their respective professional scopes while collaborating around the patient\u2019s needs.',
+    'BACR brings together professionals across rehabilitation and related areas — each working within their professional scope, all collaborating around your needs.',
   listLabel: 'Our team includes professionals in:',
   items: [
     'Physiotherapy',
@@ -405,11 +408,11 @@ export const faq = {
   items: [
     {
       q: 'Do I need a referral to come to BACR?',
-      a: 'You can contact BACR directly. If you are unsure about which professional you need, our clinical coordination process can help determine the appropriate next step.',
+      a: 'You can contact BACR directly. If you’re not sure which professional you need, our clinical coordination process can help you find the right next step.',
     },
     {
       q: 'What happens at my first visit?',
-      a: 'Your initial contact begins with understanding your concerns and determining the appropriate clinical pathway. Depending on your needs, you may proceed to a specialist assessment or a multidisciplinary assessment.',
+      a: 'We start by understanding your concerns and working out the right clinical pathway. Depending on your needs, you may see a specialist or have a multidisciplinary assessment.',
     },
     {
       q: 'Do I need to know which therapist I need?',
@@ -425,15 +428,15 @@ export const faq = {
     },
     {
       q: 'How long will rehabilitation take?',
-      a: "There is no single answer. Rehabilitation duration depends on the individual's needs, goals, clinical condition and progress. Your rehabilitation plan will be reviewed as you progress.",
+      a: "There's no single answer. Rehabilitation duration depends on your needs, goals, clinical condition and progress, and we review your plan as you go.",
     },
     {
       q: 'Will I receive a rehabilitation plan?',
-      a: 'Where structured rehabilitation is required, your clinical team will develop an individualised plan based on assessment findings and agreed goals.',
+      a: 'When structured rehabilitation is needed, your clinical team develops an individualised plan from the assessment findings and the goals you agree.',
     },
     {
       q: 'How do you measure progress?',
-      a: 'Progress is monitored using appropriate clinical and functional measures alongside the goals that matter to the patient and family.',
+      a: 'We track progress using appropriate clinical and functional measures, alongside the goals that matter to you and your family.',
     },
   ],
 }

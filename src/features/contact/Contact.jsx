@@ -168,8 +168,8 @@ export default function Contact() {
 
       <section className="section section-alt">
         <div className="container">
+          {/* The kicker used to repeat the headline verbatim — dropped. */}
           <div className="section-head center">
-            <span className="kicker">Frequently Asked Questions</span>
             <h2>{faq.headline}</h2>
           </div>
           <Faq items={faq.items} />
