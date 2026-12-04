@@ -2,13 +2,16 @@
    BACR — Calm Clinic
    A quiet editorial system for a multidisciplinary rehabilitation centre.
    Brand palette is sampled from the logo: navy, indigo, green.
-   Type: Plus Jakarta Sans (display) + Inter (body), both self-hosted.
+   Type: Plus Jakarta Sans 400/600/800 — display and body, self-hosted.
    ========================================================================== */
 @import './fonts.css';
 
 :root {
   /* Brand — sampled from the logo artwork */
   --navy: #160958;
+  /* Darkest brand surface: the footer sits one shade below the CTA band so
+     the two dark blocks read as separate planes. */
+  --navy-deep: #0f0646;
   --indigo: #534cea;
   --green: #00e24b;
   --indigo-dark: #4238c9;
@@ -17,13 +20,22 @@
      large-text floor that #00e24b (1.8:1) misses. */
   --green-ink: #00a133;
 
-  /* Neutrals */
-  --ink: #111827;
-  --body: #3c4453;
-  --muted: #5d6675;
-  --line: #e5e7ee;
-  --line-strong: #d3d7e2;
-  --panel: #f6f7fb;
+  /* Brand tints — the calm surfaces the brief calls for. Icon tiles and
+     the how-it-works band sit on --primary-tint (indigo text ~4.9:1 on it,
+     body text ~9:1); image placeholder washes use --primary-mid. */
+  --primary-tint: #e9e8fd;
+  --primary-mid: #cfccfb;
+
+  /* Tinted neutrals — indigo-leaning greys instead of pure grey. Pairs
+     cleared for AA: --body on white ~10.9:1, --muted on white ~6.8:1,
+     --muted on --primary-tint ~5.7:1. */
+  --ink: #16132e;
+  --body: #3d3a55;
+  --muted: #5b5872;
+  --line: #e7e5f2;
+  --line-strong: #d6d3e6;
+  --panel: #f1f0fa;
+  --page: #f7f6fc;
   --white: #fff;
 
   /* Feedback */
@@ -34,13 +46,25 @@
   --success: #0b6b3a;
   --success-bg: #eaf8f0;
 
-  /* Layout */
-  --max: 1160px;
-  --gutter: clamp(20px, 4vw, 40px);
-  --radius: 8px;
-  --radius-sm: 6px;
+  /* Layout — 1200px frame, 32px side padding, 88/48px section rhythm,
+     and the brief's radius scale (16 cards / 24 feature / 12 small /
+     pill buttons). */
+  --max: 1200px;
+  --gutter: clamp(20px, 4vw, 32px);
+  --section-y: clamp(48px, 6.5vw, 88px);
+  --radius: 16px;
+  --radius-sm: 12px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
 
-  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Type scale — one family, Plus Jakarta Sans 400/600/800. */
+  --step-h1: clamp(40px, 4.4vw, 57px);
+  --step-h2: clamp(28px, 3vw, 37px);
+  --step-h3: 19px;
+  --step-lead: clamp(16.5px, 1.5vw, 18px);
+  --eyebrow-size: 13px;
+
+  --font-body: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-display: 'Plus Jakarta Sans', var(--font-body);
 }
 
@@ -63,7 +87,7 @@ body {
 
 body {
   margin: 0;
-  background: var(--white);
+  background: var(--page);
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 16px;
@@ -119,7 +143,7 @@ h3,
 h4 {
   font-family: var(--font-display);
   color: var(--navy);
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.13;
   letter-spacing: -0.025em;
 }
@@ -129,7 +153,7 @@ p {
 }
 
 ::selection {
-  background: rgba(0, 226, 75, 0.28);
+  background: rgba(83, 76, 234, 0.24);
 }
 
 :focus-visible {
@@ -148,8 +172,7 @@ p {
 }
 
 section[id],
-footer[id],
-.conditions {
+footer[id] {
   scroll-margin-top: 96px;
 }
 
@@ -191,14 +214,16 @@ footer[id],
 }
 
 /* ---------- Shared type ---------- */
+/* Eyebrow: 13px / 800 / 1.5px tracking in the brand primary, sentence case
+   — the brief's micro-label, used above every section heading. */
 .kicker {
   display: block;
   margin-bottom: 14px;
   color: var(--indigo);
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-size: var(--eyebrow-size);
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  line-height: 1.5;
 }
 
 .lead {
@@ -239,17 +264,20 @@ footer[id],
 }
 
 /* ---------- Buttons ---------- */
+/* Pill buttons per the brief: 14x26 padding, 48px minimum height, weight
+   600, full radius. .btn-sm drops to the 44px touch-target floor for the
+   header and compact form actions. */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 9px;
-  min-height: 50px;
-  padding: 0 22px;
+  min-height: 48px;
+  padding: 14px 26px;
   border: 1px solid transparent;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
   font-family: var(--font-body);
-  font-size: 14.5px;
+  font-size: 15px;
   font-weight: 600;
   line-height: 1.15;
   text-align: center;
@@ -274,27 +302,31 @@ footer[id],
 }
 
 .btn-primary:hover {
-  background: var(--navy);
+  background: var(--indigo-dark);
 }
 
+/* Secondary: 2px border, neutral at rest, brand-tinted on hover. The muted
+   border clears 3:1 against white so the control is identifiable without
+   leaning on its label. */
 .btn-outline {
-  border-color: var(--line-strong);
+  border: 2px solid var(--muted);
   background: #fff;
   color: var(--navy);
 }
 
 .btn-outline:hover {
-  border-color: var(--navy);
-  background: var(--panel);
+  border-color: var(--indigo);
+  background: var(--primary-tint);
 }
 
-.btn-green {
-  background: var(--green);
+/* On-dark action: white pill, navy label — the CTA band's primary. */
+.btn-white {
+  background: #fff;
   color: var(--navy);
 }
 
-.btn-green:hover {
-  background: var(--green-dark);
+.btn-white:hover {
+  background: var(--primary-tint);
 }
 
 .btn-ghost {
@@ -309,9 +341,43 @@ footer[id],
 }
 
 .btn-sm {
-  min-height: 42px;
-  padding: 0 17px;
-  font-size: 13.5px;
+  min-height: 44px;
+  padding: 0 20px;
+  font-size: 14px;
+}
+
+/* ---------- Top strip ---------- */
+/* Dark band above the sticky header: location left, call/hours right. It
+   scrolls away with the page — only the white header pins. Contact values
+   come from contactConfig and stay bracketed until real details exist. */
+.top-strip {
+  background: var(--navy);
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.top-strip-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  min-height: 40px;
+  padding-block: 7px;
+}
+
+.top-strip span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  overflow-wrap: anywhere;
+}
+
+.top-strip svg {
+  flex: none;
+  color: var(--primary-mid);
 }
 
 /* ---------- Header ---------- */
@@ -320,7 +386,7 @@ footer[id],
   top: 0;
   z-index: 60;
   border-bottom: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.96);
+  background: #fff;
   transition: box-shadow 0.2s ease;
 }
 
@@ -333,7 +399,7 @@ footer[id],
   display: flex;
   align-items: center;
   gap: clamp(14px, 2.4vw, 28px);
-  min-height: 76px;
+  min-height: 80px;
 }
 
 .brand {
@@ -376,19 +442,22 @@ footer[id],
   text-transform: uppercase;
 }
 
+/* flex: 1 + centred: the six links sit in the space between the logo and
+   the CTA, optically centred in the header rather than shoved right. */
 .desk-nav {
   display: flex;
+  flex: 1;
   align-items: center;
+  justify-content: center;
   gap: clamp(12px, 1.5vw, 18px);
-  margin-left: auto;
 }
 
 .desk-link {
   padding: 8px 0;
   border-bottom: 1px solid transparent;
   color: var(--body);
-  font-size: 13px;
-  font-weight: 500;
+  font-size: 14px;
+  font-weight: 600;
   line-height: 1.2;
   white-space: nowrap;
   transition: color 0.16s, border-color 0.16s;
@@ -443,22 +512,24 @@ footer[id],
   transform: translateY(-6.6px) rotate(-45deg);
 }
 
+/* Full-width panel under the header (the brief's phone menu), anchored to
+   the header row's edges rather than floating at 320px on the right. */
 .mnav-panel {
   position: absolute;
   top: calc(100% + 8px);
-  right: var(--gutter);
+  left: 0;
+  right: 0;
   z-index: 80;
   display: grid;
   gap: 2px;
-  width: min(320px, calc(100vw - 2 * var(--gutter)));
   max-height: calc(100vh - 96px);
   overflow-y: auto;
   padding: 10px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 0 0 var(--radius) var(--radius);
   background: #fff;
   box-shadow: 0 24px 60px rgba(22, 9, 88, 0.16);
-  transform-origin: top right;
+  transform-origin: top center;
   /* The panel mounts on open (Header.jsx), so this runs exactly then. No
      fill-mode: the natural state IS the final state, which keeps the
      prefers-reduced-motion kill switch (animation: none) fully visible. */
@@ -505,7 +576,7 @@ footer[id],
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.06fr 0.94fr;
+  grid-template-columns: 1.1fr 1fr;
   align-items: center;
   gap: clamp(32px, 5vw, 72px);
 }
@@ -518,9 +589,8 @@ footer[id],
    CSS so it starts before React boots, fill-mode backwards so nothing
    flashes visible-then-hidden during the stagger delays. Delays are short
    enough that the last child (the buttons) is moving within a third of a
-   second. Six children today: location, headline, two leads, note,
-   actions; the default delay covers any paragraph the PRD copy gains
-   later.
+   second. Children today: eyebrow, headline, two leads, actions; the
+   default delay covers any paragraph the PRD copy gains later.
    The keyframes translate only — deliberately NOT opacity. An opacity-0
    element is not painted, so the hero text would not count toward LCP (or
    speed index) until its fade completed: measured against the old build,
@@ -566,27 +636,12 @@ footer[id],
   }
 }
 
-.hero-location {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  margin-bottom: 22px;
-  color: var(--muted);
-  font-size: 12.5px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-}
-
-.hero-location svg {
-  flex: none;
-  color: var(--indigo);
-}
-
 .hero h1 {
   margin-bottom: 24px;
-  font-size: clamp(2.3rem, 5vw, 4.1rem);
-  letter-spacing: -0.035em;
-  line-height: 1.06;
+  font-size: var(--step-h1);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  line-height: 1.05;
   text-wrap: balance;
 }
 
@@ -614,12 +669,14 @@ footer[id],
   min-width: 0;
 }
 
+/* Rounded 24px frame, fixed height instead of a 4/5 portrait: the brief
+   wants a calm landscape-leaning crop that doesn't eat the first screen. */
 .hero-photo {
   position: relative;
   overflow: hidden;
-  aspect-ratio: 4 / 5;
-  border-radius: var(--radius);
-  background: #dfe3ec;
+  height: clamp(320px, 34vw, 440px);
+  border-radius: var(--radius-lg);
+  background: var(--primary-mid);
 }
 
 .hero-photo img {
@@ -629,96 +686,12 @@ footer[id],
   object-position: center 32%;
 }
 
-.hero-photo::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(22, 9, 88, 0) 55%, rgba(22, 9, 88, 0.3) 100%);
-  pointer-events: none;
-}
-
-.photo-tag {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  z-index: 2;
-  padding: 7px 10px;
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.94);
-  color: var(--navy);
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  line-height: 1;
-  text-transform: uppercase;
-}
-
-.hero-quote {
-  position: absolute;
-  bottom: 30px;
-  left: -26px;
-  z-index: 3;
-  max-width: 260px;
-  padding: 18px 20px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: #fff;
-  box-shadow: 0 20px 44px rgba(22, 9, 88, 0.14);
-}
-
-.hero-quote span {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  margin-bottom: 7px;
-  color: var(--indigo);
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-}
-
-.hero-quote span::before {
-  content: '';
-  width: 7px;
-  height: 7px;
-  flex: none;
-  border-radius: 50%;
-  background: var(--green);
-}
-
-.hero-quote strong {
-  color: var(--navy);
-  font-family: var(--font-display);
-  font-size: 17px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.35;
-}
-
-.hero-index {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 14px;
-  color: var(--muted);
-  font-size: 11.5px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.hero-index::before {
-  content: '';
-  width: 34px;
-  height: 1px;
-  flex: none;
-  background: var(--line-strong);
-}
-
-/* ---------- Trust strip ---------- */
+/* ---------- Reassurance bar ---------- */
+/* Three bordered items on a white band directly under the hero. */
 .trust {
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
+  background: #fff;
 }
 
 .trust-grid {
@@ -729,8 +702,8 @@ footer[id],
 .trust-item {
   display: flex;
   align-items: center;
-  gap: 13px;
-  padding: 22px 0;
+  gap: 14px;
+  padding: 26px 0;
 }
 
 .trust-item + .trust-item {
@@ -738,14 +711,15 @@ footer[id],
   border-left: 1px solid var(--line);
 }
 
+/* Tinted tile, brand-primary glyph — the brief's light icon treatment. */
 .trust-icon {
   display: grid;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   flex: none;
-  border-radius: 50%;
-  background: rgba(0, 226, 75, 0.14);
-  color: var(--navy);
+  border-radius: var(--radius-sm);
+  background: var(--primary-tint);
+  color: var(--indigo);
   place-content: center;
 }
 
@@ -753,18 +727,23 @@ footer[id],
   display: block;
   color: var(--navy);
   font-family: var(--font-display);
-  font-size: 14.5px;
+  font-size: 15px;
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.3;
 }
 
 /* ---------- Sections ---------- */
 .section {
-  padding: clamp(52px, 6vw, 92px) 0;
+  padding: var(--section-y) 0;
 }
 
 .section-alt {
-  background: var(--panel);
+  background: var(--white);
+}
+
+/* The brief's light brand tint — the how-it-works band on home. */
+.section-tint {
+  background: var(--primary-tint);
 }
 
 .section-head {
@@ -774,7 +753,7 @@ footer[id],
 
 .section-head h2 {
   margin-bottom: 16px;
-  font-size: clamp(1.7rem, 3.1vw, 2.55rem);
+  font-size: var(--step-h2);
   text-wrap: balance;
 }
 
@@ -831,95 +810,58 @@ footer[id],
   margin-top: auto;
 }
 
-/* ---------- Services list (home) ---------- */
-.services-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 30px;
-  margin-bottom: clamp(26px, 3vw, 38px);
-}
-
-.services-head .section-head {
-  margin-bottom: 0;
-}
-
-.service-list {
-  border-top: 1px solid var(--line-strong);
-}
-
-.service-row {
-  padding: 24px 0;
-  border-bottom: 1px solid var(--line);
-  transition: background 0.18s, padding 0.18s;
-}
-
-.service-row:hover {
-  padding-right: 14px;
-  padding-left: 14px;
-  background: #fafbff;
-}
-
-.service-row h3 {
-  margin-bottom: 7px;
-  font-size: clamp(1.06rem, 1.7vw, 1.3rem);
-  letter-spacing: -0.015em;
-}
-
-.service-row p {
-  max-width: 76ch;
-  color: var(--muted);
-  font-size: 14.5px;
-  line-height: 1.6;
-}
-
-.service-cta {
-  margin-top: 26px;
-}
-
-.conditions {
-  margin-top: clamp(34px, 4vw, 52px);
-}
-
-.conditions-label {
-  display: block;
-  margin-bottom: 14px;
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-}
-
-.conditions-list {
-  /* Columns size to their content (~240px fits the longest condition on
-     one line), so items flow 4/3/2-up as the card narrows without ever
-     wrapping into ragged centred pills. min() guards sub-324px viewports
-     where the card inner drops under the 240px floor. */
+/* ---------- Services grid (home) ---------- */
+/* Three-up card grid: the five PRD services plus a solid brand-primary
+   card that closes the row. Each service card leads with a 48px tinted
+   icon tile. */
+.service-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
-  gap: 12px 28px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2.4vw, 26px);
 }
 
-.conditions-list li {
-  position: relative;
-  padding-left: 18px;
-  color: var(--body);
-  font-size: 14px;
-  line-height: 1.5;
+.service-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 18px;
+  border-radius: var(--radius-sm);
+  background: var(--primary-tint);
+  color: var(--indigo);
+  place-content: center;
 }
 
-/* Brand-green marker instead of a box: the item text carries the meaning,
-   the dot only gives the eye a rail to run down. */
-.conditions-list li::before {
-  content: '';
-  position: absolute;
-  top: 0.5em;
-  left: 0;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--green);
+/* Sixth card: solid primary, white type — the section's catch-all. */
+.service-card-primary {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(22px, 2.6vw, 30px);
+  border: 1px solid var(--indigo);
+  border-radius: var(--radius);
+  background: var(--indigo);
+}
+
+.service-card-primary h3 {
+  margin-bottom: 10px;
+  color: #fff;
+  font-size: var(--step-h3);
+  letter-spacing: -0.01em;
+}
+
+.service-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 18px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.service-card-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 /* ---------- Process ---------- */
@@ -933,7 +875,7 @@ footer[id],
 }
 
 .process-intro h2 {
-  font-size: clamp(1.7rem, 3.1vw, 2.5rem);
+  font-size: var(--step-h2);
   text-wrap: balance;
 }
 
@@ -950,24 +892,22 @@ footer[id],
   min-width: 0;
 }
 
-/* The badge is outlined for every step. It used to fill the first one navy
-   and outline the rest (a "current step" marker), but nothing on the page
-   ever advances, so 01 just looked broken. */
+/* Solid 44px brand circle — the brief's step marker (outlined only on the
+   /how-it-works timeline, which keeps its own .tl-num). */
 .process-num {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: 44px;
+  height: 44px;
   margin-bottom: 14px;
-  border: 1px solid var(--line-strong);
   border-radius: 50%;
-  background: #fff;
-  color: var(--navy);
+  background: var(--indigo);
+  color: #fff;
   font-family: var(--font-display);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
 }
 
 .process-step h3 {
@@ -982,132 +922,95 @@ footer[id],
 }
 
 /* ---------- Audiences (home) ---------- */
-.audience {
+/* Two equal cards: a 220px image bleeding to the card's top corners, then
+   eyebrow, heading, paragraph and a secondary action. */
+.audience-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: center;
-  gap: clamp(30px, 5vw, 68px);
+  gap: clamp(20px, 3vw, 28px);
 }
 
-.audience + .audience {
-  margin-top: clamp(44px, 6vw, 76px);
+/* Higher specificity than `.card` so the photo can sit flush with the top
+   edge (the card's own padding is defined later in this file). */
+.card.audience-card {
+  overflow: hidden;
+  padding-top: 0;
 }
 
-.audience.flip .audience-photo {
-  order: 2;
-}
-
-.audience-photo {
+.audience-card .audience-photo {
   position: relative;
   overflow: hidden;
-  aspect-ratio: 5 / 4;
-  border-radius: var(--radius);
-  background: #dfe3ec;
+  height: 220px;
+  margin: 0 calc(-1 * clamp(22px, 2.6vw, 30px)) 22px;
+  background: var(--primary-mid);
 }
 
-.audience-photo img {
+.audience-card .audience-photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.audience-photo .photo-tag {
-  top: auto;
-  bottom: 14px;
-}
-
-.audience-body {
-  min-width: 0;
-}
-
-.audience-body h3 {
+.audience-card h2 {
   margin-bottom: 14px;
-  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  font-size: clamp(24px, 2.6vw, 28px);
+  line-height: 1.2;
   text-wrap: balance;
 }
 
-.audience-body > p {
-  margin-bottom: 16px;
+.audience-card > p {
+  margin-bottom: 20px;
   color: var(--body);
-  font-size: 15.5px;
+  font-size: 16px;
+}
+
+.audience-card .btn {
+  align-self: flex-start;
 }
 
 /* ---------- Care coordinator ---------- */
-.coord-grid {
-  display: grid;
-  grid-template-columns: 0.92fr 1.08fr;
-  align-items: start;
-  gap: clamp(32px, 5vw, 64px);
-}
-
-.coord-visual {
-  min-width: 0;
-}
-
-.coord-photo {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 4 / 5;
-  border-radius: var(--radius);
-  background: #dfe3ec;
-}
-
-.coord-photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 22%;
-}
-
+/* One framed panel: heading left, checklist right, note + quote in a
+   footer row spanning both columns. 24px radius, 48px padding. */
 .coord-card {
-  position: relative;
-  z-index: 2;
-  margin: -70px 0 0 clamp(16px, 4vw, 40px);
-  padding: clamp(22px, 3vw, 32px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(28px, 4vw, 56px);
+  padding: 48px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   background: #fff;
-  box-shadow: 0 22px 50px rgba(22, 9, 88, 0.1);
-}
-
-.coord-card span {
-  display: block;
-  margin-bottom: 6px;
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.coord-card strong {
-  display: block;
-  color: var(--navy);
-  font-family: var(--font-display);
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.4;
 }
 
 .coord-body {
   min-width: 0;
+  /* The heading column is shorter than the checklist; centring it against
+     the list reads as deliberate rather than a void under the heading.
+     A no-op on phones, where the rows stack to content height. */
+  align-self: center;
 }
 
 .coord-body h2 {
   margin-bottom: 16px;
-  font-size: clamp(1.7rem, 3vw, 2.45rem);
+  font-size: var(--step-h2);
   text-wrap: balance;
 }
 
-.coord-body > p {
+.coord-side {
+  min-width: 0;
+}
+
+.coord-list-label {
+  display: block;
   margin-bottom: 12px;
-  color: var(--body);
-  font-size: 15.5px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
 }
 
 .check {
-  margin-top: 22px;
+  margin-top: 0;
   padding-top: 6px;
   border-top: 1px solid var(--line);
 }
@@ -1117,74 +1020,48 @@ footer[id],
   padding: 9px 0 9px 25px;
   border-bottom: 1px solid var(--line);
   color: var(--body);
-  font-size: 13.5px;
+  font-size: 15px;
 }
 
 .check li::before {
   content: '';
   position: absolute;
-  top: 14px;
+  top: 16px;
   left: 0;
   width: 9px;
   height: 5px;
-  border-bottom: 1.6px solid var(--green);
-  border-left: 1.6px solid var(--green);
+  border-bottom: 1.8px solid var(--indigo);
+  border-left: 1.8px solid var(--indigo);
   transform: rotate(-45deg);
 }
 
+.coord-foot {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
 .coord-note {
-  margin-top: 16px;
   color: var(--muted);
-  font-size: 12.5px;
+  font-size: 13.5px;
   font-style: italic;
 }
 
 blockquote.coord-quote {
-  max-width: 36ch;
-  margin-top: 18px;
+  max-width: 46ch;
   padding-left: 14px;
-  border-left: 2px solid var(--green);
+  border-left: 2px solid var(--indigo);
   color: var(--navy);
   font-family: var(--font-display);
   font-size: 16px;
   font-weight: 700;
   letter-spacing: -0.015em;
   line-height: 1.4;
-}
-
-/* ---------- Referrers strip ---------- */
-.referrers {
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  background: #fff;
-}
-
-.referrers-inner {
-  display: grid;
-  /* Copy left, the PRD's referral pitch + action right (see .referrers-aside):
-     two balanced columns instead of one paragraph with a button floating in
-     the whitespace at the far edge. */
-  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(24px, 4vw, 56px);
-  padding-block: clamp(30px, 4vw, 44px);
-}
-
-.referrers h2 {
-  margin-bottom: 8px;
-  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
-  text-wrap: balance;
-}
-
-.referrers p {
-  max-width: 70ch;
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.referrers-aside .btn {
-  align-self: flex-start;
-  margin-top: 18px;
 }
 
 /* ---------- CTA band ---------- */
@@ -1216,16 +1093,15 @@ blockquote.coord-quote {
   right: -40px;
   width: 260px;
   height: 260px;
-  border: 1px solid rgba(0, 226, 75, 0.25);
+  border: 1px solid rgba(147, 141, 255, 0.4);
 }
 
 .cta-inner {
   position: relative;
   z-index: 1;
   display: grid;
-  /* auto (not 0.85fr): the three actions need 516px on one line, and a
-     fractional column at this container width only gave them 433px — which
-     wrapped them into an accidental-looking 2-then-1 stagger. */
+  /* auto (not a fraction): the action column sizes to the white pill plus
+     the referral link, so the two never wrap into an accidental stagger. */
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: clamp(30px, 5vw, 60px);
@@ -1246,16 +1122,32 @@ blockquote.coord-quote {
 }
 
 .cta .kicker {
-  color: var(--green);
+  color: var(--primary-mid);
 }
 
 .cta-actions {
   display: flex;
-  /* nowrap: the auto grid column is sized to fit all three on one line, so
-     wrapping here would only ever be a rounding accident. */
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: flex-end;
-  gap: 12px;
+  gap: 16px 20px;
+}
+
+/* Referral text link on the dark band: white label under a hairline rule. */
+.cta-referral {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.cta-referral:hover {
+  border-color: #fff;
 }
 
 /* ---------- Inner page opener ---------- */
@@ -1311,13 +1203,13 @@ blockquote.coord-quote {
 
 .card h3 {
   margin-bottom: 10px;
-  font-size: 1.05rem;
+  font-size: var(--step-h3);
   letter-spacing: -0.01em;
 }
 
 .card p {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.6;
 }
 
@@ -1338,6 +1230,12 @@ blockquote.coord-quote {
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.01em;
+}
+
+/* The `.card p` body rule out-specifies `.card-sublabel`; re-assert the
+   13px label size wherever the label is a paragraph inside a card. */
+.card p.card-sublabel {
+  font-size: 13px;
 }
 
 .card-note {
@@ -1388,7 +1286,7 @@ blockquote.coord-quote {
   height: 44px;
   margin-bottom: 16px;
   border-radius: 10px;
-  background: #efedfd;
+  background: var(--primary-tint);
   color: var(--indigo);
   place-content: center;
 }
@@ -1415,8 +1313,8 @@ blockquote.coord-quote {
   left: 0;
   width: 10px;
   height: 5px;
-  border-bottom: 1.7px solid var(--green-dark);
-  border-left: 1.7px solid var(--green-dark);
+  border-bottom: 1.7px solid var(--indigo);
+  border-left: 1.7px solid var(--indigo);
   transform: rotate(-45deg);
 }
 
@@ -1468,7 +1366,7 @@ blockquote.coord-quote {
 .quote {
   margin: 28px 0;
   padding: 3px 0 3px 20px;
-  border-left: 3px solid var(--green);
+  border-left: 3px solid var(--indigo);
   color: var(--navy);
   font-family: var(--font-display);
   font-size: clamp(1.08rem, 1.8vw, 1.3rem);
@@ -1509,7 +1407,7 @@ blockquote.coord-quote {
   height: 7px;
   margin-top: 8px;
   border-radius: 50%;
-  background: var(--green);
+  background: var(--indigo);
 }
 
 .feature strong {
@@ -1616,8 +1514,8 @@ a.contact-item:hover .ci-value {
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: rgba(0, 226, 75, 0.13);
-  color: var(--navy);
+  background: var(--primary-tint);
+  color: var(--indigo);
   place-content: center;
 }
 
@@ -1665,8 +1563,8 @@ a.contact-item:hover .ci-value {
   height: 56px;
   margin-bottom: 8px;
   border-radius: 50%;
-  background: rgba(0, 226, 75, 0.14);
-  color: var(--navy);
+  background: var(--primary-tint);
+  color: var(--indigo);
   place-content: center;
 }
 
@@ -1943,11 +1841,13 @@ a.contact-item:hover .ci-value {
 }
 
 /* ---------- Footer ---------- */
+/* Darkest brand surface — one shade below the CTA band so the two dark
+   blocks read as separate planes. Light type throughout. */
 .footer {
   flex: none;
   padding: clamp(40px, 5vw, 60px) 0 24px;
-  border-top: 1px solid var(--line);
-  background: #fff;
+  background: var(--navy-deep);
+  color: rgba(255, 255, 255, 0.78);
 }
 
 .footer-grid {
@@ -1967,6 +1867,15 @@ a.contact-item:hover .ci-value {
   margin-bottom: 14px;
 }
 
+/* White tile so the navy logo mark stays legible on the dark surface. */
+.footer-brand-tile {
+  display: grid;
+  place-content: center;
+  padding: 8px;
+  border-radius: var(--radius-sm);
+  background: #fff;
+}
+
 .footer-brand img {
   width: auto;
   height: 44px;
@@ -1974,7 +1883,7 @@ a.contact-item:hover .ci-value {
 
 .footer-brand-text strong {
   display: block;
-  color: var(--navy);
+  color: #fff;
   font-family: var(--font-display);
   font-size: 16px;
   font-weight: 700;
@@ -1985,7 +1894,7 @@ a.contact-item:hover .ci-value {
 .footer-brand-text span {
   display: block;
   margin-top: 3px;
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.72);
   font-size: 13px;
   line-height: 1.5;
 }
@@ -1994,21 +1903,21 @@ a.contact-item:hover .ci-value {
   max-width: 38ch;
   margin-top: 16px;
   padding: 12px 14px;
-  border: 1px solid var(--line);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: var(--radius-sm);
-  color: var(--muted);
-  font-size: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 12.5px;
   line-height: 1.55;
 }
 
 .footer-links-col h2 {
   margin-bottom: 14px;
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.6);
   font-family: var(--font-body);
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
 }
 
 .footer-links {
@@ -2017,14 +1926,14 @@ a.contact-item:hover .ci-value {
 }
 
 .footer-links a {
-  color: var(--body);
+  color: rgba(255, 255, 255, 0.82);
   font-size: 13.5px;
   line-height: 1.45;
 }
 
 .footer-links a:hover,
 .footer-links a:focus-visible {
-  color: var(--indigo);
+  color: var(--primary-mid);
 }
 
 .footer-bottom {
@@ -2034,10 +1943,33 @@ a.contact-item:hover .ci-value {
   gap: 8px 24px;
   margin-top: clamp(30px, 4vw, 44px);
   padding-top: 18px;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.6);
   font-size: 11.5px;
   line-height: 1.5;
+}
+
+/* ---------- Mobile sticky action bar ---------- */
+/* Fixed to the bottom on phones only (rendered by Home): Call + Book an
+   Assessment at 48px each. The footer's matching bottom padding lives in
+   the 680px block below, so desktop spacing is untouched. */
+.mobile-bar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 90;
+  display: none;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px;
+  padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--line);
+  background: #fff;
+  box-shadow: 0 -8px 24px rgba(22, 9, 88, 0.12);
+}
+
+.mobile-bar .btn {
+  width: 100%;
 }
 
 /* ---------- Scroll reveal ---------- */
@@ -2105,21 +2037,6 @@ a.contact-item:hover .ci-value {
     max-width: 660px;
   }
 
-  .hero-photo {
-    aspect-ratio: 16 / 10;
-  }
-
-  .hero-quote {
-    right: 18px;
-    bottom: 18px;
-    left: auto;
-  }
-
-  .hero-index {
-    display: none;
-  }
-
-  .coord-grid,
   .contact-grid,
   .split {
     grid-template-columns: 1fr;
@@ -2134,27 +2051,6 @@ a.contact-item:hover .ci-value {
   .process-intro {
     grid-template-columns: 1fr;
     gap: 14px;
-  }
-
-  .audience {
-    grid-template-columns: 1fr;
-    gap: 26px;
-  }
-
-  .audience.flip .audience-photo {
-    order: 0;
-  }
-
-  .audience-photo {
-    aspect-ratio: 16 / 10;
-  }
-
-  .coord-photo {
-    max-width: 460px;
-  }
-
-  .coord-card {
-    margin-top: -56px;
   }
 
   .cta-inner {
@@ -2215,10 +2111,7 @@ a.contact-item:hover .ci-value {
     padding-top: 44px;
   }
 
-  .hero h1 {
-    font-size: clamp(1.75rem, 7.7vw, 2.3rem);
-    letter-spacing: -0.03em;
-  }
+  /* --step-h1 floors at 40px on its own; no smaller re-assert here. */
 
   .hero p.lead {
     font-size: 16px;
@@ -2234,19 +2127,9 @@ a.contact-item:hover .ci-value {
     width: 100%;
   }
 
-  /* No 4/5 re-assert here: phones inherit the 16/10 crop from the 960px
-     band — a 438px portrait ate the first screenful. With a shorter photo
-     the quote card stops floating on it (it would cover half the picture)
-     and sits below as its own card. */
-  .hero-quote {
-    position: static;
-    margin-top: 14px;
-    max-width: none;
-    padding: 16px 18px;
-  }
-
-  .hero-quote strong {
-    font-size: 15.5px;
+  /* The brief's phone hero: a ~220px image under the stacked copy. */
+  .hero-photo {
+    height: 220px;
   }
 
   .trust-grid {
@@ -2263,41 +2146,20 @@ a.contact-item:hover .ci-value {
     border-left: 0;
   }
 
-  .section {
-    padding: 56px 0;
-  }
+  /* Section rhythm comes from --section-y (48px floor); no re-assert. */
 
   .section-head {
     margin-bottom: 34px;
-  }
-
-  .section-head h2 {
-    font-size: clamp(1.4rem, 6.15vw, 1.85rem);
   }
 
   .section-head p {
     font-size: 16px;
   }
 
-  .process-intro h2,
-  .coord-body h2 {
-    font-size: clamp(1.4rem, 6.15vw, 1.85rem);
-  }
-
-  .services-head {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 14px;
-  }
-
-  .service-row:hover {
-    padding-right: 0;
-    padding-left: 0;
-    background: transparent;
-  }
-
-  .service-cta .text-link {
-    display: inline;
+  /* Single-column services and stacked audience cards on phones. */
+  .service-grid,
+  .audience-grid {
+    grid-template-columns: 1fr;
   }
 
   .process-grid,
@@ -2314,32 +2176,38 @@ a.contact-item:hover .ci-value {
     border-bottom: 1px solid var(--line);
   }
 
-  .process-num,
+  /* Vertical how-it-works: the number circle moves to a left rail. */
+  .process-step {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    column-gap: 14px;
+    align-content: start;
+  }
+
+  .process-num {
+    grid-row: 1 / span 2;
+    margin-bottom: 0;
+  }
+
+  .process-step h3,
+  .process-step p {
+    grid-column: 2;
+  }
+
   .tl-num {
     margin-bottom: 9px;
   }
 
-  .audience-body h3 {
-    font-size: clamp(1.3rem, 5.4vw, 1.65rem);
-  }
-
-  .coord-photo {
-    aspect-ratio: 16 / 10;
-  }
-
+  /* Coordinator panel stacks: heading, list, then the note/quote row. */
   .coord-card {
-    margin-right: 12px;
-    margin-left: 12px;
-  }
-
-  .referrers-inner {
     grid-template-columns: 1fr;
-    gap: 18px;
-    padding-block: 56px;
+    gap: 24px;
+    padding: 24px;
   }
 
-  .referrers-inner .btn {
-    justify-self: start;
+  .coord-foot {
+    flex-direction: column;
+    gap: 12px;
   }
 
   .cta-actions {
@@ -2350,6 +2218,10 @@ a.contact-item:hover .ci-value {
 
   .cta-actions .btn {
     width: 100%;
+  }
+
+  .cta-referral {
+    justify-self: start;
   }
 
   .footer-grid {
@@ -2397,8 +2269,7 @@ a.contact-item:hover .ci-value {
     font-size: clamp(1.55rem, 6.4vw, 2.1rem);
   }
 
-  .audience-body > p,
-  .coord-body > p,
+  .audience-card > p,
   .cta p {
     font-size: 16px;
   }
@@ -2485,7 +2356,6 @@ a.contact-item:hover .ci-value {
      rhythm further down opens up to match the larger type. ---- */
 
   /* Body copy: the 16px floor. */
-  .hero-location,
   .process-step p,
   .tl-item p,
   .check li,
@@ -2493,8 +2363,6 @@ a.contact-item:hover .ci-value {
   .list-check-sm li,
   .card p,
   .feature span,
-  .referrers p,
-  .service-row p,
   .faq-item p,
   .notice,
   .map-fallback-note,
@@ -2533,28 +2401,16 @@ a.contact-item:hover .ci-value {
   .tl-item h3,
   .faq-item summary,
   .feature strong,
-  .coord-card strong,
-  .trust-item strong,
-  .hero-quote strong {
+  .trust-item strong {
     font-size: 16.5px;
     line-height: 1.4;
   }
 
   /* Micro-labels: still labels, floored at 13px. */
   .kicker,
-  .conditions-label,
-  .coord-card span,
-  .hero-quote span,
   .quote strong {
     font-size: 13px;
     line-height: 1.5;
-  }
-
-  /* Wide uppercase tracking reads as shouting at phone width. */
-  .kicker,
-  .conditions-label {
-    letter-spacing: 0.1em;
-    margin-bottom: 10px;
   }
 
   /* Contact-info labels missed the earlier micro-label floor: 10.5px
@@ -2565,17 +2421,12 @@ a.contact-item:hover .ci-value {
   }
 
   /* Decorative ordinals, but they are still rendered type: the audit bar
-     is 12.5px and these sat under it. */
-  .process-num {
-    font-size: 12.5px;
-  }
-  .photo-tag {
-    padding: 8px 12px;
+     is 12.5px and the /how-it-works timeline's numerals sit under it. */
+  .tl-num {
     font-size: 12.5px;
   }
 
   /* Chips and pills: 14.5px keeps the two-column chip lists legible. */
-  .conditions-list li,
   .chip,
   .chip-lg {
     font-size: 14.5px;
@@ -2604,7 +2455,7 @@ a.contact-item:hover .ci-value {
   }
 
   .footer-links-col h2 {
-    font-size: 12.5px;
+    font-size: 13px;
   }
 
   .footer-links a {
@@ -2661,8 +2512,24 @@ a.contact-item:hover .ci-value {
     padding-bottom: 20px;
   }
 
+  /* The strip stacks its two facts on narrow phones. */
+  .top-strip-inner {
+    justify-content: flex-start;
+    gap: 2px 14px;
+    padding-block: 8px;
+  }
+
+  /* Sticky call bar, plus footer clearance so it never covers the last
+     line of the footer. */
+  .mobile-bar {
+    display: grid;
+  }
+
+  body:has(.mobile-bar) .footer {
+    padding-bottom: 104px;
+  }
+
   .mnav-panel {
-    width: min(280px, calc(100vw - 2 * var(--gutter)));
     padding: 8px;
   }
 

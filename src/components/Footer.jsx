@@ -1,25 +1,28 @@
 import { Link } from 'react-router-dom'
-import { brand, nav, contact, footer } from '../data/site.js'
+import { brand, footerNav, contact, footer } from '../data/site.js'
 import mark from '../assets/bacr-mark.svg'
 
-// Calm Clinic footer: white surface, logo and centre details, then the nine
-// PRD links split across two columns. No social or legal placeholders.
+// Darkest-surface footer: centre details and address on the left, then the
+// routes the six-link header no longer fits across Explore / More. No
+// social or legal placeholders.
 export default function Footer() {
-  const half = Math.ceil(nav.length / 2)
-
   return (
     <footer className="footer">
       <div className="container footer-grid">
         <div className="footer-brand-col">
           <Link to="/" className="footer-brand" aria-label={`${brand.short} — home`}>
-            <img
-              src={mark}
-              alt={`${brand.short} logo`}
-              width="44"
-              height="44"
-              loading="lazy"
-              decoding="async"
-            />
+            {/* White tile keeps the navy logo mark legible on the dark
+                surface without recolouring the artwork itself. */}
+            <span className="footer-brand-tile">
+              <img
+                src={mark}
+                alt={`${brand.short} logo`}
+                width="44"
+                height="44"
+                loading="lazy"
+                decoding="async"
+              />
+            </span>
           </Link>
           <div className="footer-brand-text">
             <strong>{brand.name}</strong>
@@ -35,7 +38,7 @@ export default function Footer() {
               flags. */}
           <h2>Explore</h2>
           <ul className="footer-links">
-            {nav.slice(0, half).map((item) => (
+            {footerNav.explore.map((item) => (
               <li key={item.to}>
                 <Link to={item.to}>{item.label}</Link>
               </li>
@@ -46,7 +49,7 @@ export default function Footer() {
         <div className="footer-links-col">
           <h2>More</h2>
           <ul className="footer-links">
-            {nav.slice(half).map((item) => (
+            {footerNav.more.map((item) => (
               <li key={item.to}>
                 <Link to={item.to}>{item.label}</Link>
               </li>

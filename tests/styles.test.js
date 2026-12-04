@@ -16,9 +16,11 @@ describe('brand tokens are the logo values', () => {
     expect(css).toMatch(/--green-ink:\s*#00a133/)
   })
 
-  it('keeps the display face on headings and the body face on text', () => {
+  it('keeps one Plus Jakarta Sans family for display and body', () => {
+    // The brief specifies a single self-hosted family at 400/600/800. Inter
+    // stays self-hosted as the stack's fallback and its preload.
     expect(css).toMatch(/--font-display:\s*'Plus Jakarta Sans'/)
-    expect(css).toMatch(/--font-body:\s*'Inter'/)
+    expect(css).toMatch(/--font-body:\s*'Plus Jakarta Sans',\s*'Inter'/)
   })
 })
 
@@ -44,7 +46,7 @@ describe('the shell cannot scroll sideways', () => {
 
   it('uses fluid container gutters rather than a fixed desktop width', () => {
     expect(block('\\.container')).toMatch(/max-width:\s*var\(--max\)/)
-    expect(css).toMatch(/--gutter:\s*clamp\(20px,\s*4vw,\s*40px\)/)
+    expect(css).toMatch(/--gutter:\s*clamp\(20px,\s*4vw,\s*32px\)/)
   })
 })
 
@@ -60,31 +62,47 @@ describe('buttons keep their own foregrounds', () => {
     expect(block('\\.btn-ghost')).toMatch(/border-color:\s*rgba\(255,\s*255,\s*255/)
   })
 
-  it('the green action keeps navy text for contrast', () => {
-    expect(block('\\.btn-green')).toMatch(/background:\s*var\(--green\)/)
-    expect(block('\\.btn-green')).toMatch(/color:\s*var\(--navy\)/)
+  it('the on-dark action is a white pill with a navy label', () => {
+    expect(block('\\.btn-white')).toMatch(/background:\s*#fff/)
+    expect(block('\\.btn-white')).toMatch(/color:\s*var\(--navy\)/)
+  })
+
+  it('buttons are pills with a 44px minimum touch target', () => {
+    expect(block('\\.btn')).toMatch(/border-radius:\s*var\(--radius-pill\)/)
+    expect(block('\\.btn')).toMatch(/min-height:\s*48px/)
+    expect(block('\\.btn-sm')).toMatch(/min-height:\s*44px/)
+    // The secondary action carries a real 2px boundary, not a hairline.
+    expect(block('\\.btn-outline')).toMatch(/border:\s*2px solid/)
   })
 })
 
 describe('Calm Clinic home art direction', () => {
-  it('the hero pairs one large headline with one consultation portrait', () => {
-    expect(block('\\.hero h1')).toMatch(/font-size:\s*clamp\(2\.3rem/)
+  it('the hero pairs one large headline with one rounded consultation photo', () => {
+    const h1 = block('\\.hero h1')
+    expect(h1).toMatch(/font-size:\s*var\(--step-h1\)/)
+    expect(h1).toMatch(/font-weight:\s*800/)
+    expect(h1).toMatch(/letter-spacing:\s*-1\.5px/)
     // The accent moved from an underline bar to the words themselves.
     expect(block('\\.hero h1 \\.hl')).toMatch(/color:\s*var\(--green-ink\)/)
-    expect(block('\\.hero-photo')).toMatch(/aspect-ratio:\s*4\s*\/\s*5/)
+    // A 24px-radius frame at the brief's height, not a 4/5 portrait.
+    expect(block('\\.hero-photo')).toMatch(/height:\s*clamp\(320px/)
+    expect(block('\\.hero-photo')).toMatch(/border-radius:\s*var\(--radius-lg\)/)
     expect(block('\\.hero-photo img')).toMatch(/object-fit:\s*cover/)
   })
 
-  it('the approach quote floats on the photo rather than in a hero panel', () => {
-    expect(block('\\.hero-quote')).toMatch(/position:\s*absolute/)
+  it('ships no hero overlays — photo tags, quote card or index line', () => {
+    expect(css).not.toContain('hero-quote')
+    expect(css).not.toContain('photo-tag')
+    expect(css).not.toContain('hero-index')
     expect(css).not.toContain('hero-panel')
     expect(css).not.toContain('approach-row')
   })
 
-  it('services are a plain editorial list, not a side-scroller', () => {
-    expect(block('\\.service-list')).toMatch(/border-top:\s*1px solid var\(--line-strong\)/)
-    // No ordinal gutter — the row flows as one column now.
-    expect(block('\\.service-row')).not.toMatch(/grid-template-columns:\s*52px/)
+  it('services are a three-up card grid, not a side-scroller', () => {
+    expect(block('\\.service-grid')).toMatch(
+      /grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)/,
+    )
+    expect(block('\\.service-icon')).toMatch(/width:\s*48px/)
     expect(css).not.toContain('service-num')
     expect(css).not.toContain('mini-list')
     expect(css).not.toContain('service-track')

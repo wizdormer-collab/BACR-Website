@@ -5,17 +5,33 @@ export const brand = {
   location: 'Bodija, Ibadan, Oyo State, Nigeria',
 }
 
+/* The header shows exactly six links (the brief's centred nav); Home,
+   How It Works, Referrers and Book live in the footer and CTA band. */
 export const nav = [
-  { label: 'Home', to: '/' },
-  { label: 'About BACR', short: 'About', to: '/about' },
-  { label: 'How It Works', to: '/how-it-works' },
-  { label: 'Rehabilitation', to: '/services' },
+  { label: 'About', to: '/about' },
+  { label: 'Services', to: '/services' },
   { label: 'Children', to: '/children' },
   { label: 'Adults', to: '/adults' },
-  { label: 'Our Team', short: 'Team', to: '/team' },
-  { label: 'Referrers', to: '/referrers' },
+  { label: 'Our Team', to: '/team' },
   { label: 'Contact', to: '/contact' },
 ]
+
+/* Footer columns: the routes the header no longer fits, plus Home. */
+export const footerNav = {
+  explore: [
+    { label: 'Home', to: '/' },
+    { label: 'About', to: '/about' },
+    { label: 'Services', to: '/services' },
+    { label: 'How It Works', to: '/how-it-works' },
+    { label: 'Children', to: '/children' },
+  ],
+  more: [
+    { label: 'Adults', to: '/adults' },
+    { label: 'Our Team', to: '/team' },
+    { label: 'Referrers', to: '/referrers' },
+    { label: 'Contact', to: '/contact' },
+  ],
+}
 
 export const hero = {
   eyebrow: 'Bodija Advanced Centre for Rehabilitation',

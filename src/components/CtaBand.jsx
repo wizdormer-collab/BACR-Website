@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom'
 import { journey } from '../data/site.js'
 
-// Full-width navy closing band — the Calm Clinic version of "Start Your
-// Journey". Green primary action, two quiet secondary actions.
+// Dark closing band: white heading, one white pill action, and the
+// referral text link that folded the old referrers strip into the CTA.
 export default function CtaBand() {
   return (
     <section className="cta" id="start-your-journey">
@@ -13,14 +13,12 @@ export default function CtaBand() {
           <p>{journey.text}</p>
         </div>
         <div className="cta-actions">
-          <Link to={journey.primary.to} className="btn btn-green">
+          <Link to={journey.primary.to} className="btn btn-white">
             {journey.primary.label}
           </Link>
-          <Link to={journey.secondary.to} className="btn btn-ghost">
-            {journey.secondary.label}
-          </Link>
-          <Link to={journey.tertiary.to} className="btn btn-ghost">
-            {journey.tertiary.label}
+          <Link to={journey.secondary.to} className="cta-referral">
+            Are you a doctor or school? Make a referral{' '}
+            <span aria-hidden="true">→</span>
           </Link>
         </div>
       </div>

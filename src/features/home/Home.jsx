@@ -2,25 +2,23 @@ import { Link } from 'react-router-dom'
 import usePageTitle from '../../lib/usePageTitle.js'
 import CtaBand from '../../components/CtaBand.jsx'
 import Icon from '../../components/Icon.jsx'
-import {
-  brand,
-  hero,
-  doneDifferently,
-  approach,
-  services,
-  supportedConditions,
-  howItWorks,
-  children,
-  adults,
-  careCoordinator,
-  referrers,
-} from '../../data/site.js'
+import { contactConfig } from '../../lib/site.config.js'
+import { hero, services, howItWorks, children, adults, careCoordinator } from '../../data/site.js'
 import heroPhoto from '../../assets/home/hero-consultation.webp'
 import childrenPhoto from '../../assets/home/children-family.webp'
 import adultsPhoto from '../../assets/home/adults-session.webp'
-import coordinatorPhoto from '../../assets/home/care-coordinator.webp'
 
-const TRUST_ICONS = ['users', 'clipboard', 'activity']
+// The brief's reassurance bar — three bordered items between the hero and
+// the services grid. Copy is verbatim from the design brief.
+const REASSURANCE = [
+  { label: 'Children and adults', icon: 'users' },
+  { label: 'Multidisciplinary team', icon: 'layers' },
+  { label: 'One coordinator, one plan', icon: 'clipboard' },
+]
+
+// One icon per PRD service, in order. Decorative: the card title carries
+// the meaning, so the tile is aria-hidden.
+const SERVICE_ICONS = ['activity', 'hand', 'waves', 'smile', 'heart']
 
 function Headline() {
   // "coordinated around you" carries the brand green — the promise the
@@ -38,32 +36,12 @@ function Headline() {
   )
 }
 
-// The PRD pull quote is two sentences; the second gets its own line so it
-// reads as the payoff rather than a wrapped continuation ("...One coordinated
-// / journey."). The break derives from the copy, so the data stays the
-// single source of truth.
-function PullQuote() {
-  const text = doneDifferently.pullQuote
-  const brk = text.indexOf('. ')
-  if (brk === -1) return <>{text}</>
-  return (
-    <>
-      {text.slice(0, brk + 2)}
-      <br />
-      {text.slice(brk + 2)}
-    </>
-  )
-}
-
 function Hero() {
   return (
     <section className="hero">
       <div className="container hero-grid">
         <div className="hero-copy">
-          <p className="hero-location">
-            <Icon name="pin" size={15} />
-            {brand.location}
-          </p>
+          <span className="kicker">Rehabilitation · Bodija, Ibadan</span>
           <Headline />
           {hero.paragraphs.map((text) => (
             <p className="lead" key={text.slice(0, 24)}>
@@ -89,31 +67,23 @@ function Hero() {
               height="1500"
               fetchPriority="high"
             />
-            <span className="photo-tag">Consultation</span>
           </figure>
-          <div className="hero-quote">
-            <span>{approach.kicker}</span>
-            <strong>
-              <PullQuote />
-            </strong>
-          </div>
-          <p className="hero-index">Bodija · Ibadan</p>
         </div>
       </div>
     </section>
   )
 }
 
-function TrustStrip() {
+function ReassuranceBar() {
   return (
     <section className="trust" aria-label="What defines our care">
       <div className="container trust-grid">
-        {hero.trust.map((title, i) => (
-          <div key={title} className="trust-item">
+        {REASSURANCE.map(({ label, icon }) => (
+          <div key={label} className="trust-item">
             <span className="trust-icon" aria-hidden="true">
-              <Icon name={TRUST_ICONS[i]} size={18} />
+              <Icon name={icon} size={20} />
             </span>
-            <strong>{title}</strong>
+            <strong>{label}</strong>
           </div>
         ))}
       </div>
@@ -123,49 +93,36 @@ function TrustStrip() {
 
 function ServicesSection() {
   return (
-    <section className="section section-alt" id="services">
+    <section className="section" id="services">
       <div className="container">
-        <div className="services-head">
-          <div className="section-head">
-            <span className="kicker">{services.kicker}</span>
-            <h2>{services.headline}</h2>
-          </div>
-          <a className="text-link" href="#conditions">
-            Areas of support <span aria-hidden="true">↓</span>
-          </a>
+        <div className="section-head">
+          <span className="kicker">{services.kicker}</span>
+          <h2>{services.headline}</h2>
         </div>
 
-        <div className="service-list">
-          {/* No ordinals: services aren't a sequence, and the process
+        <div className="service-grid">
+          {/* Five PRD services as cards, each led by a tinted icon tile.
+              No ordinals: services aren't a sequence, and the process
               section already owns the numbered-list treatment. */}
-          {services.items.map((service) => (
-            <article className="service-row" key={service.slug}>
-              <div>
-                <h3>{service.title}</h3>
-                <p>{service.text}</p>
-              </div>
+          {services.items.map((service, i) => (
+            <article className="service-card card" key={service.slug}>
+              <span className="service-icon" aria-hidden="true">
+                <Icon name={SERVICE_ICONS[i]} size={24} />
+              </span>
+              <h3>{service.title}</h3>
+              <p>{service.text}</p>
             </article>
           ))}
-        </div>
 
-        {/* One framed panel rather than loose pills on the grey band —
-            reuses the site's flat .card surface (no links inside, so the
-            card hover-lift never arms). */}
-        <div className="conditions card" id="conditions">
-          <span className="conditions-label">Areas of support</span>
-          <ul className="conditions-list">
-            {supportedConditions.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
+          {/* The brief's sixth card: solid brand primary, the section's
+              catch-all for readers who don't yet know which service fits. */}
+          <article className="service-card service-card-primary">
+            <h3>Not sure which service you need?</h3>
+            <Link to="/contact" className="service-card-link">
+              Talk to our team <span aria-hidden="true">→</span>
+            </Link>
+          </article>
         </div>
-
-        <p className="service-cta">
-          <Link to="/contact" className="text-link">
-            Not sure which service you need? Talk to our team{' '}
-            <span aria-hidden="true">→</span>
-          </Link>
-        </p>
       </div>
     </section>
   )
@@ -173,7 +130,7 @@ function ServicesSection() {
 
 function HowItWorksSection() {
   return (
-    <section className="section" id="process">
+    <section className="section section-tint" id="process">
       <div className="container">
         {/* The intro paragraph was cut from the landing page; the headline
             now stands alone, so the row no longer needs a second column. */}
@@ -215,10 +172,13 @@ const AUDIENCES = [
 
 function AudiencesSection() {
   return (
-    <section className="section section-alt">
-      <div className="container">
-        {AUDIENCES.map(({ data, photo, alt }, i) => (
-          <div key={data.kicker} className={`audience ${i === 1 ? 'flip' : ''}`.trim()}>
+    <section className="section">
+      <div className="container audience-grid">
+        {/* Two equal cards: image, eyebrow, heading, one paragraph and a
+            secondary action — the brief's children/adults pair. The
+            condition tick lists stay on /children and /adults. */}
+        {AUDIENCES.map(({ data, photo, alt }) => (
+          <article className="audience-card card" key={data.kicker}>
             <figure className="audience-photo">
               <img
                 src={photo}
@@ -228,21 +188,14 @@ function AudiencesSection() {
                 loading="lazy"
                 decoding="async"
               />
-              <span className="photo-tag">{data.kicker}</span>
             </figure>
-            <div className="audience-body">
-              <span className="kicker">{data.kicker}</span>
-              <h3>{data.headline}</h3>
-              {/* The condition tick list duplicated the "areas of support"
-                  chips under Services — same conditions, second showing.
-                  The chips are the single home for them now; /children and
-                  /adults still render the full list. */}
-              <p>{data.paragraphs[0]}</p>
-              <Link to={data.exploreCta.to} className="btn btn-outline">
-                {data.exploreCta.label}
-              </Link>
-            </div>
-          </div>
+            <span className="kicker">{data.kicker}</span>
+            <h2>{data.headline}</h2>
+            <p>{data.paragraphs[0]}</p>
+            <Link to={data.exploreCta.to} className="btn btn-outline">
+              {data.exploreCta.label}
+            </Link>
+          </article>
         ))}
       </div>
     </section>
@@ -252,86 +205,77 @@ function AudiencesSection() {
 function CareCoordinator() {
   return (
     <section className="section" id="coordinator">
-      <div className="container coord-grid">
-        <div className="coord-visual">
-          <figure className="coord-photo">
-            <img
-              src={coordinatorPhoto}
-              alt="A member of the clinical team holding a tablet"
-              width="854"
-              height="1067"
-              loading="lazy"
-              decoding="async"
-            />
-          </figure>
-          <div className="coord-card">
-            <span>Clinical Case Coordination</span>
-            <strong>The coordinator keeps the journey connected.</strong>
+      <div className="container">
+        {/* One framed panel: heading left, checklist right, note + quote
+            in a footer row. 24px radius, 48px padding, no photo. */}
+        <div className="coord-card">
+          <div className="coord-body">
+            <span className="kicker">{careCoordinator.kicker}</span>
+            <h2>{careCoordinator.headline}</h2>
+            {/* The two intro paragraphs ship on /how-it-works; the home
+                card goes straight to the list so it reads as a summary,
+                not a repeat of that page. */}
           </div>
-        </div>
 
-        <div className="coord-body">
-          <span className="kicker">{careCoordinator.kicker}</span>
-          <h2>{careCoordinator.headline}</h2>
-          {/* The two intro paragraphs ship on /how-it-works; the home band
-              goes straight to the list so it reads as a summary, not a
-              repeat of that page. */}
-          <ul className="check">
-            {careCoordinator.items.slice(0, 6).map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-          <p className="coord-note">{careCoordinator.note}</p>
-          <blockquote className="coord-quote">{careCoordinator.quote}</blockquote>
+          <div className="coord-side">
+            <span className="coord-list-label">{careCoordinator.listLabel}</span>
+            <ul className="check">
+              {careCoordinator.items.slice(0, 6).map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="coord-foot">
+            <p className="coord-note">{careCoordinator.note}</p>
+            <blockquote className="coord-quote">{careCoordinator.quote}</blockquote>
+          </div>
         </div>
       </div>
     </section>
   )
 }
 
-function ReferrersStrip() {
+// Phone-only sticky bar (CSS gates it to <=680px). "Call" becomes a tel:
+// link only when contactConfig carries a real number — otherwise it routes
+// to the contact page, because fabricated digits fail the content tests.
+function MobileBar() {
   return (
-    <section className="referrers" id="referrers">
-      <div className="container referrers-inner">
-        <div>
-          <span className="kicker">{referrers.kicker}</span>
-          <h2>{referrers.headline}</h2>
-          <p>{referrers.paragraphs.join(' ')}</p>
-        </div>
-        {/* The PRD's referral pitch (headline2/text), previously unused on the
-            home page: it fills the right column so the band isn't one paragraph
-            with a button adrift in whitespace. */}
-        <div className="card referrers-aside">
-          <h3>{referrers.headline2}</h3>
-          <p>{referrers.text}</p>
-          <Link to="/referrers" className="btn btn-outline">
-            Make a Referral
-          </Link>
-        </div>
-      </div>
-    </section>
+    <div className="mobile-bar">
+      {contactConfig.phone ? (
+        <a className="btn btn-outline" href={`tel:${contactConfig.phone}`}>
+          Call
+        </a>
+      ) : (
+        <Link to="/contact" className="btn btn-outline">
+          Call
+        </Link>
+      )}
+      <Link to="/book" className="btn btn-primary">
+        Book an Assessment
+      </Link>
+    </div>
   )
 }
 
 export default function Home() {
   usePageTitle(null)
 
-  // The homepage used to restate most of the site in nav order — about,
-  // team, services, how-it-works, children/adults, referrers — which left
-  // the services a screen and a half below the fold. Services now lead so
-  // "what we do" answers the hero directly; the team band is gone (/team
-  // exists); and the two sections that mostly duplicate a subpage keep
-  // only what the tests and the PRD pin.
+  // Ten-section structure from the brief: the dark strip and white header
+  // come from <Header/>, this is the body, then the shared CTA band and
+  // <Footer/>. Sections the brief dropped from home — conditions card,
+  // trust labels, referrers strip, photo overlays — live on their own
+  // routes or not at all.
   return (
     <>
       <Hero />
+      <ReassuranceBar />
       <ServicesSection />
-      <TrustStrip />
       <HowItWorksSection />
       <AudiencesSection />
       <CareCoordinator />
-      <ReferrersStrip />
       <CtaBand />
+      <MobileBar />
     </>
   )
 }

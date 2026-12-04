@@ -25,16 +25,17 @@ describe('PRD fidelity — content that must be present', () => {
     }
   })
 
-  it('uses PRD-grounded labels in the hero trust strip', () => {
+  it('uses the brief’s reassurance labels between hero and services', () => {
     const home = render('/')
     for (const label of [
-      'Multidisciplinary Care',
-      'Coordinated Rehabilitation',
-      'Measuring Progress',
+      'Children and adults',
+      'Multidisciplinary team',
+      'One coordinator, one plan',
     ]) {
       expect(home).toContain(label)
     }
-    // These were paraphrases, not PRD wording.
+    // Paraphrases must not creep back (case-sensitive: the brief's copy
+    // uses the lowercase "team").
     for (const paraphrase of [
       'Multidisciplinary Team',
       'Coordinated Care',
@@ -160,10 +161,14 @@ describe('PRD fidelity — content that must NOT be present', () => {
 })
 
 describe('home art direction — Calm Clinic structure', () => {
-  it('renders the five services as an editorial list', () => {
+  it('renders the five services as cards plus the talk-to-us card', () => {
     const home = render('/')
-    expect(home).toContain('service-list')
-    expect(home.match(/class="service-row"/g) || []).toHaveLength(5)
+    expect(home).toContain('service-grid')
+    // Five PRD services + the brief's solid sixth card. The trailing [ "]
+    // keeps `service-card-link` (the sixth card's action) out of the count.
+    expect(home.match(/class="service-card[ "]/g) || []).toHaveLength(6)
+    expect(home).toContain('Not sure which service you need?')
+    expect(home).toContain('Talk to our team')
     // No ordinals: services aren't a sequence, and the process section
     // already owns the numbered treatment.
     expect(home.match(/class="service-num"/g) || []).toHaveLength(0)
@@ -172,17 +177,32 @@ describe('home art direction — Calm Clinic structure', () => {
     expect(home).not.toContain('Show previous service')
   })
 
+  it('carries the brief’s chrome copy: eyebrow, referral link, phone bar', () => {
+    const home = render('/')
+    expect(home).toContain('Rehabilitation · Bodija, Ibadan')
+    expect(home).toContain('Are you a doctor or school? Make a referral')
+    // The strip ships its bracketed placeholders until contactConfig is set.
+    expect(home).toContain('Call or WhatsApp:')
+    expect(home).toContain('[phone]')
+    expect(home).toContain('[opening hours]')
+    // Phone-only sticky action bar, rendered by Home alone.
+    expect(home).toContain('class="mobile-bar"')
+    expect(home).toMatch(/class="mobile-bar"[\s\S]{0,300}Call/)
+  })
+
   it('uses labelled, honestly-attributed placeholder photography', () => {
     const home = render('/')
     for (const photo of [
       'hero-consultation',
       'children-family',
       'adults-session',
-      'care-coordinator',
     ]) {
       expect(home).toContain(photo)
     }
-    expect(home.match(/class="photo-tag"/g) || []).toHaveLength(3)
+    // The coordinator photo left with the old overlay treatment.
+    expect(home).not.toContain('care-coordinator')
+    // No floating photo tags anywhere on the home page.
+    expect(home.match(/class="photo-tag"/g) || []).toHaveLength(0)
     expect(home).toMatch(/alt="A clinician in conversation with a client/)
     expect(home).toContain('Preview photography: Pexels. Not BACR staff or patients.')
   })
