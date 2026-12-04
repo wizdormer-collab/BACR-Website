@@ -41,7 +41,6 @@ function Hero() {
     <section className="hero">
       <div className="container hero-grid">
         <div className="hero-copy">
-          <span className="kicker">Rehabilitation · Bodija, Ibadan</span>
           <Headline />
           {hero.paragraphs.map((text) => (
             <p className="lead" key={text.slice(0, 24)}>

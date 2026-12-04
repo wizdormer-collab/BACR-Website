@@ -1867,18 +1867,12 @@ a.contact-item:hover .ci-value {
   margin-bottom: 14px;
 }
 
-/* White tile so the navy logo mark stays legible on the dark surface. */
-.footer-brand-tile {
-  display: grid;
-  place-content: center;
-  padding: 8px;
-  border-radius: var(--radius-sm);
-  background: #fff;
-}
-
+/* The mark renders pure white on the darkest surface — brightness(0)
+   zeroes every fill, invert(1) turns it white; gaps stay transparent. */
 .footer-brand img {
   width: auto;
   height: 44px;
+  filter: brightness(0) invert(1);
 }
 
 .footer-brand-text strong {

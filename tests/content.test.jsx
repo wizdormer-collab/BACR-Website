@@ -177,9 +177,11 @@ describe('home art direction — Calm Clinic structure', () => {
     expect(home).not.toContain('Show previous service')
   })
 
-  it('carries the brief’s chrome copy: eyebrow, referral link, phone bar', () => {
+  it('carries the brief’s chrome copy: referral link, phone bar', () => {
     const home = render('/')
-    expect(home).toContain('Rehabilitation · Bodija, Ibadan')
+    // The hero eyebrow "Rehabilitation · Bodija, Ibadan" was removed by
+    // request; the top strip still carries the locality.
+    expect(home).not.toContain('Rehabilitation · Bodija, Ibadan')
     expect(home).toContain('Are you a doctor or school? Make a referral')
     // The strip ships its bracketed placeholders until contactConfig is set.
     expect(home).toContain('Call or WhatsApp:')

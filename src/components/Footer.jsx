@@ -11,18 +11,16 @@ export default function Footer() {
       <div className="container footer-grid">
         <div className="footer-brand-col">
           <Link to="/" className="footer-brand" aria-label={`${brand.short} — home`}>
-            {/* White tile keeps the navy logo mark legible on the dark
-                surface without recolouring the artwork itself. */}
-            <span className="footer-brand-tile">
-              <img
-                src={mark}
-                alt={`${brand.short} logo`}
-                width="44"
-                height="44"
-                loading="lazy"
-                decoding="async"
-              />
-            </span>
+            {/* Filtered to pure white so the mark reads on the darkest
+                surface; the artwork file itself is untouched. */}
+            <img
+              src={mark}
+              alt={`${brand.short} logo`}
+              width="44"
+              height="44"
+              loading="lazy"
+              decoding="async"
+            />
           </Link>
           <div className="footer-brand-text">
             <strong>{brand.name}</strong>
