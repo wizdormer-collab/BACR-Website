@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 import PageHero from '../../components/PageHero.jsx'
-import CtaBand from '../../components/CtaBand.jsx'
 import { referrers } from '../../data/site.js'
 import { contactConfig, isPlaceholder } from '../../lib/site.config.js'
 
@@ -78,8 +77,6 @@ export default function Referrers() {
           </p>
         </div>
       </section>
-
-      <CtaBand />
     </>
   )
 }

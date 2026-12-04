@@ -1,5 +1,20 @@
 import PageHero from '../../components/PageHero.jsx'
 import CtaBand from '../../components/CtaBand.jsx'
+import childrenPhoto from '../../assets/home/children-family.webp'
+import adultsPhoto from '../../assets/home/adults-session.webp'
+
+// One photo per audience page — the same honestly-attributed placeholders
+// the home cards use, each chosen to match the page's content.
+const PHOTOS = {
+  'For Children': {
+    src: childrenPhoto,
+    alt: 'A smiling child held close by a parent',
+  },
+  'For Adults': {
+    src: adultsPhoto,
+    alt: 'A clinician treating an adult client during a rehabilitation session',
+  },
+}
 
 function splitList(items) {
   const mid = Math.ceil(items.length / 2)
@@ -9,6 +24,7 @@ function splitList(items) {
 export default function AudiencePage({ data }) {
   const [left, right] = splitList(data.items)
   const bodyParagraphs = data.paragraphs.slice(1)
+  const photo = PHOTOS[data.kicker]
 
   return (
     <>
@@ -21,6 +37,19 @@ export default function AudiencePage({ data }) {
 
       <section className="section">
         <div className="container">
+          {photo ? (
+            <figure className="page-figure">
+              <img
+                src={photo.src}
+                alt={photo.alt}
+                width="1200"
+                height="1500"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          ) : null}
+
           <div className="section-head">
             {bodyParagraphs.map((text) => (
               <p key={text.slice(0, 24)} className="text-muted">

@@ -96,9 +96,12 @@ describe('PRD fidelity — content that must be present', () => {
   })
 
   it('closes most pages on the Start Your Journey band', () => {
-    for (const path of ['/about', '/services', '/children', '/adults', '/team', '/referrers']) {
+    // /referrers opts out: its own closing section already ends with a
+    // "Make a Referral" action, so the generic band would be redundant.
+    for (const path of ['/about', '/services', '/children', '/adults', '/team']) {
       expect(render(path)).toContain('Start Your Journey')
     }
+    expect(render('/referrers')).not.toContain('Start Your Journey')
   })
 })
 
@@ -240,11 +243,17 @@ describe('footer brand block', () => {
   it('puts the address directly under the centre name, above the tagline', () => {
     const home = render('/')
     const footer = home.slice(home.indexOf('footer-brand-text'))
-    const name = footer.indexOf('Bodija Advanced Centre for Rehabilitation')
+    // The lockup now splits like the header: name, tracked sub line, then
+    // the address and the tagline in that order. The sub is located by its
+    // closing tag — React SSR may insert a comment between "for" and the
+    // interpolated suffix, so a contiguous phrase match is not reliable.
+    const name = footer.indexOf('Bodija Advanced Centre')
+    const sub = footer.indexOf('Rehabilitation</span>')
     const address = footer.indexOf('Bodija, Ibadan, Oyo State, Nigeria')
     const tagline = footer.indexOf('Rehabilitation, coordinated around you.')
     expect(name).toBeGreaterThan(-1)
-    expect(address).toBeGreaterThan(name)
+    expect(sub).toBeGreaterThan(name)
+    expect(address).toBeGreaterThan(sub)
     expect(tagline).toBeGreaterThan(address)
   })
 })

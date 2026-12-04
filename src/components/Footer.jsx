@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom'
 import { brand, footerNav, contact, footer } from '../data/site.js'
 import mark from '../assets/bacr-mark.svg'
 
+const [CENTRE, SUFFIX] = brand.name.split(' for ')
+
 // Darkest-surface footer: centre details and address on the left, then the
 // routes the six-link header no longer fits across Explore / More. No
 // social or legal placeholders.
@@ -23,7 +25,10 @@ export default function Footer() {
             />
           </Link>
           <div className="footer-brand-text">
-            <strong>{brand.name}</strong>
+            {/* The header's two-line lockup: name over the tracked
+                uppercase sub, then the address and the tagline. */}
+            <strong className="brand-name">{CENTRE}</strong>
+            <span className="brand-sub">for {SUFFIX}</span>
             <span>{brand.location}</span>
             <span>{brand.tagline}</span>
           </div>
