@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import usePageTitle from '../../lib/usePageTitle.js'
 import CtaBand from '../../components/CtaBand.jsx'
 import Icon from '../../components/Icon.jsx'
+import PullQuote from '../../components/PullQuote.jsx'
 import { contactConfig } from '../../lib/site.config.js'
 import { hero, services, howItWorks, children, adults, careCoordinator } from '../../data/site.js'
 import heroPhoto from '../../assets/home/hero-consultation.webp'
@@ -160,12 +161,16 @@ const AUDIENCES = [
   {
     data: children,
     photo: childrenPhoto,
-    alt: 'A smiling child held close by a parent',
+    alt: 'A parent and child playing together',
+    w: 1200,
+    h: 1455,
   },
   {
     data: adults,
     photo: adultsPhoto,
     alt: 'A clinician treating an adult client during a rehabilitation session',
+    w: 1200,
+    h: 640,
   },
 ]
 
@@ -176,14 +181,14 @@ function AudiencesSection() {
         {/* Two equal cards: image, eyebrow, heading, one paragraph and a
             secondary action — the brief's children/adults pair. The
             condition tick lists stay on /children and /adults. */}
-        {AUDIENCES.map(({ data, photo, alt }) => (
+        {AUDIENCES.map(({ data, photo, alt, w, h }) => (
           <article className="audience-card card" key={data.kicker}>
             <figure className="audience-photo">
               <img
                 src={photo}
                 alt={alt}
-                width="1200"
-                height="1500"
+                width={w}
+                height={h}
                 loading="lazy"
                 decoding="async"
               />
@@ -227,7 +232,7 @@ function CareCoordinator() {
 
           <div className="coord-foot">
             <p className="coord-note">{careCoordinator.note}</p>
-            <blockquote className="coord-quote">{careCoordinator.quote}</blockquote>
+            <PullQuote className="coord-quote" />
           </div>
         </div>
       </div>

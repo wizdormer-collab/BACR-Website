@@ -1080,6 +1080,13 @@ blockquote.coord-quote {
   line-height: 1.4;
 }
 
+/* Each sentence of the pull quote sits on its own line — the brief's
+   two-line treatment. The copy stays one string; the break is layout. */
+blockquote.coord-quote span,
+blockquote.quote span {
+  display: block;
+}
+
 /* ---------- CTA band ---------- */
 .cta {
   position: relative;
@@ -1901,9 +1908,9 @@ a.contact-item:hover .ci-value {
   color: rgba(255, 255, 255, 0.72);
 }
 
-/* Address and tagline only — the lockup's sub line is excluded so it
-   keeps the header's 9.5px/11px tracked treatment. */
-.footer-brand-text span:not(.brand-sub) {
+/* Address and tagline sit under the lockup row; the sub line inside
+   .footer-brand-text keeps the header's 9.5px/11px tracked treatment. */
+.footer-brand-meta span {
   display: block;
   margin-top: 3px;
   color: rgba(255, 255, 255, 0.72);
@@ -2144,18 +2151,23 @@ a.contact-item:hover .ci-value {
     height: 220px;
   }
 
+  /* The reassurance bar keeps the desktop three-across band on a
+     phone — the same cells and vertical rules — with the icon stacked
+     above its label so each phrase gets the full column (the longest
+     word, "Multidisciplinary", is 104px at the 13px label floor). */
   .trust-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .trust-item {
-    padding: 18px 0;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 18px 2px;
+    overflow-wrap: break-word;
   }
 
   .trust-item + .trust-item {
-    padding-left: 0;
-    border-top: 1px solid var(--line);
-    border-left: 0;
+    padding-left: 2px;
   }
 
   /* Section rhythm comes from --section-y (48px floor); no re-assert. */
@@ -2412,17 +2424,25 @@ a.contact-item:hover .ci-value {
   .process-step h3,
   .tl-item h3,
   .faq-item summary,
-  .feature strong,
-  .trust-item strong {
+  .feature strong {
     font-size: 16.5px;
     line-height: 1.4;
   }
 
-  /* Micro-labels: still labels, floored at 13px. */
+  /* Micro-labels: still labels, floored at 13px. The trust labels sit
+     here now that the strip is three-across on a phone: at 16.5px the
+     longest phrase couldn't fit its column. */
   .kicker,
-  .quote strong {
+  .quote strong,
+  .trust-item strong {
     font-size: 13px;
     line-height: 1.5;
+  }
+
+  /* Tightened just enough that the longest phrase keeps clear of the
+     divider in the 360px three-across band. */
+  .trust-item strong {
+    letter-spacing: -0.02em;
   }
 
   /* Contact-info labels missed the earlier micro-label floor: 10.5px
@@ -2462,7 +2482,7 @@ a.contact-item:hover .ci-value {
   }
 
   .footer-hold,
-  .footer-brand-text span:not(.brand-sub) {
+  .footer-brand-meta span {
     font-size: 15px;
   }
 

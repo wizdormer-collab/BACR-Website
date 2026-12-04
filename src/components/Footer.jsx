@@ -13,8 +13,9 @@ export default function Footer() {
       <div className="container footer-grid">
         <div className="footer-brand-col">
           <Link to="/" className="footer-brand" aria-label={`${brand.short} — home`}>
-            {/* Filtered to pure white so the mark reads on the darkest
-                surface; the artwork file itself is untouched. */}
+            {/* The mark with the two-line lockup at its side, exactly
+                like the header. Mark filtered to pure white; the
+                artwork file itself is untouched. */}
             <img
               src={mark}
               alt={`${brand.short} logo`}
@@ -23,12 +24,12 @@ export default function Footer() {
               loading="lazy"
               decoding="async"
             />
+            <span className="footer-brand-text">
+              <strong className="brand-name">{CENTRE}</strong>
+              <span className="brand-sub">for {SUFFIX}</span>
+            </span>
           </Link>
-          <div className="footer-brand-text">
-            {/* The header's two-line lockup: name over the tracked
-                uppercase sub, then the address and the tagline. */}
-            <strong className="brand-name">{CENTRE}</strong>
-            <span className="brand-sub">for {SUFFIX}</span>
+          <div className="footer-brand-meta">
             <span>{brand.location}</span>
             <span>{brand.tagline}</span>
           </div>

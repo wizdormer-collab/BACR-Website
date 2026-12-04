@@ -8,11 +8,15 @@ import adultsPhoto from '../../assets/home/adults-session.webp'
 const PHOTOS = {
   'For Children': {
     src: childrenPhoto,
-    alt: 'A smiling child held close by a parent',
+    alt: 'A parent and child playing together',
+    w: 1200,
+    h: 1455,
   },
   'For Adults': {
     src: adultsPhoto,
     alt: 'A clinician treating an adult client during a rehabilitation session',
+    w: 1200,
+    h: 640,
   },
 }
 
@@ -42,8 +46,8 @@ export default function AudiencePage({ data }) {
               <img
                 src={photo.src}
                 alt={photo.alt}
-                width="1200"
-                height="1500"
+                width={photo.w}
+                height={photo.h}
                 loading="lazy"
                 decoding="async"
               />

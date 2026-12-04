@@ -1,5 +1,6 @@
 import PageHero from '../../components/PageHero.jsx'
 import CtaBand from '../../components/CtaBand.jsx'
+import PullQuote from '../../components/PullQuote.jsx'
 import {
   howItWorks,
   careCoordinator,
@@ -70,7 +71,7 @@ export default function HowItWorks() {
           <p className="text-muted" style={{ marginTop: 26, marginBottom: 8 }}>
             {careCoordinator.note}
           </p>
-          <blockquote className="quote mb-0">{careCoordinator.quote}</blockquote>
+          <PullQuote className="quote mb-0" />
         </div>
       </section>
 
