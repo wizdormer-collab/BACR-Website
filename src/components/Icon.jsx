@@ -102,6 +102,12 @@ const paths = {
   ),
   chevronLeft: <polyline points="14.5 5 8 12 14.5 19" />,
   chevronRight: <polyline points="9.5 5 16 12 9.5 19" />,
+  arrowUp: (
+    <>
+      <path d="M12 19.5V5" />
+      <path d="M5.5 11.5 12 5l6.5 6.5" />
+    </>
+  ),
 }
 
 export default function Icon({ name, size = 22, strokeWidth = 1.8, className = '', ...rest }) {

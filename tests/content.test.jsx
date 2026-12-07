@@ -190,9 +190,23 @@ describe('home art direction — Calm Clinic structure', () => {
     expect(home).toContain('Call or WhatsApp:')
     expect(home).toContain('[phone]')
     expect(home).toContain('[opening hours]')
-    // Phone-only sticky action bar, rendered by Home alone.
+    // Phone-only sticky action bar, rendered by App for every route except
+    // the two conversion pages (/book, /contact).
     expect(home).toContain('class="mobile-bar"')
     expect(home).toMatch(/class="mobile-bar"[\s\S]{0,300}Call/)
+  })
+
+  it('carries the phone chrome on inner pages, not on the conversion pages', () => {
+    // The sticky bar moved from Home to App: Call + Book an Assessment
+    // follow the reader everywhere except the pages that ARE those actions.
+    expect(render('/services')).toContain('class="mobile-bar"')
+    expect(render('/about')).toContain('class="mobile-bar"')
+    expect(render('/book')).not.toContain('class="mobile-bar"')
+    expect(render('/contact')).not.toContain('class="mobile-bar"')
+    // Back-to-top ships in every page's HTML; CSS gates it to phones and
+    // JS only toggles the .show class.
+    expect(render('/')).toContain('class="back-top"')
+    expect(render('/')).toContain('aria-label="Back to top"')
   })
 
   it('uses labelled, honestly-attributed placeholder photography', () => {

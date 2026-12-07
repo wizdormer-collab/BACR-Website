@@ -394,6 +394,21 @@ footer[id] {
   box-shadow: 0 6px 24px rgba(22, 9, 88, 0.07);
 }
 
+/* Phone-only reading progress: a 3px indigo line on the header's bottom
+   edge, scaled from JS via ref (no re-render). Display-gated to the 680px
+   block so the desktop header stays exactly as it was. */
+.scroll-progress {
+  display: none;
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 3px;
+  background: var(--indigo);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
 .header-inner {
   position: relative;
   display: flex;
@@ -524,6 +539,7 @@ footer[id] {
   gap: 2px;
   max-height: calc(100vh - 96px);
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 10px;
   border: 1px solid var(--line);
   border-radius: 0 0 var(--radius) var(--radius);
@@ -541,6 +557,33 @@ footer[id] {
     opacity: 0;
     transform: translateY(-6px) scale(0.97);
   }
+}
+
+/* Dimmed layer behind the open panel: covers the viewport at z-index 50,
+   under the sticky header (60) so the bar keeps its real contrast, with the
+   panel riding above everything inside the header. touch-action: none stops
+   touch drags from scrolling the locked page underneath — iOS ignores
+   overflow: hidden on the root for momentum scrolling. */
+.mnav-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(22, 9, 88, 0.45);
+  touch-action: none;
+  animation: mnav-fade 0.16s ease-out;
+}
+
+@keyframes mnav-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* While the phone menu is open the page behind it must not scroll; the
+   panel owns its own scroll (overflow-y + overscroll-behavior below). */
+html.nav-lock,
+body.nav-lock {
+  overflow: hidden;
 }
 
 .mnav-link {
@@ -2001,6 +2044,40 @@ a.contact-item:hover .ci-value {
   width: 100%;
 }
 
+/* ---------- Back to top (phones) ---------- */
+/* Fades in past 600px (BackToTop.jsx toggles .show). Hidden entirely above
+   the 680px block below, where it becomes a 44px circle — and lifts above
+   the sticky action bar when one is on screen (same :has the footer uses).
+   The jump follows the sheet's scroll-behavior: smooth. */
+.back-top {
+  position: fixed;
+  right: var(--gutter);
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index: 89;
+  display: none;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--navy);
+  box-shadow: 0 8px 24px rgba(22, 9, 88, 0.16);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s linear 0.18s;
+}
+
+.back-top.show {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+  transition-delay: 0s;
+}
+
 /* ---------- Scroll reveal ---------- */
 /* Sections below the fold fade up as they enter the viewport. The hidden
    state is applied from JS only (see ScrollReveal.jsx), so the prerendered
@@ -2569,6 +2646,18 @@ a.contact-item:hover .ci-value {
 
   body:has(.mobile-bar) .footer {
     padding-bottom: 104px;
+  }
+
+  .back-top {
+    display: grid;
+  }
+
+  body:has(.mobile-bar) .back-top {
+    bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .scroll-progress {
+    display: block;
   }
 
   .mnav-panel {

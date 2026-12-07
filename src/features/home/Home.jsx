@@ -3,7 +3,6 @@ import usePageTitle from '../../lib/usePageTitle.js'
 import CtaBand from '../../components/CtaBand.jsx'
 import Icon from '../../components/Icon.jsx'
 import PullQuote from '../../components/PullQuote.jsx'
-import { contactConfig } from '../../lib/site.config.js'
 import { hero, services, howItWorks, children, adults, careCoordinator } from '../../data/site.js'
 import heroPhoto from '../../assets/home/hero-consultation.webp'
 import childrenPhoto from '../../assets/home/children-family.webp'
@@ -240,28 +239,6 @@ function CareCoordinator() {
   )
 }
 
-// Phone-only sticky bar (CSS gates it to <=680px). "Call" becomes a tel:
-// link only when contactConfig carries a real number — otherwise it routes
-// to the contact page, because fabricated digits fail the content tests.
-function MobileBar() {
-  return (
-    <div className="mobile-bar">
-      {contactConfig.phone ? (
-        <a className="btn btn-outline" href={`tel:${contactConfig.phone}`}>
-          Call
-        </a>
-      ) : (
-        <Link to="/contact" className="btn btn-outline">
-          Call
-        </Link>
-      )}
-      <Link to="/book" className="btn btn-primary">
-        Book an Assessment
-      </Link>
-    </div>
-  )
-}
-
 export default function Home() {
   usePageTitle(null)
 
@@ -279,7 +256,6 @@ export default function Home() {
       <AudiencesSection />
       <CareCoordinator />
       <CtaBand />
-      <MobileBar />
     </>
   )
 }

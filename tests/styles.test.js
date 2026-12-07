@@ -7,6 +7,21 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const css = readFileSync(path.join(ROOT, 'src/styles/global.css'), 'utf8')
 const block = (selector) => (css.match(new RegExp(`${selector}\\s*\\{[^}]*\\}`)) || [''])[0]
 
+// First @media block matching query, brace-matched — block() can't nest.
+const mediaBlock = (query) => {
+  const start = css.indexOf(query)
+  if (start < 0) return ''
+  let depth = 0
+  for (let i = css.indexOf('{', start); i < css.length; i++) {
+    if (css[i] === '{') depth++
+    else if (css[i] === '}') {
+      depth--
+      if (depth === 0) return css.slice(start, i + 1)
+    }
+  }
+  return ''
+}
+
 describe('brand tokens are the logo values', () => {
   it('uses the sampled navy, indigo and green', () => {
     expect(css).toMatch(/--navy:\s*#160958/)
@@ -172,5 +187,28 @@ describe('forms and responsive behaviour are mobile-first safe', () => {
 
   it('motion is opt-outable', () => {
     expect(css).toMatch(/@media \(prefers-reduced-motion:\s*reduce\)[\s\S]*transition:\s*none !important/)
+  })
+})
+
+describe('phone-only chrome never leaks onto desktop', () => {
+  const phone = mediaBlock('@media (max-width: 680px)')
+
+  it('back-to-top is hidden by default and shown in the 680px block', () => {
+    expect(block('\\.back-top')).toMatch(/display:\s*none/)
+    expect(phone).toMatch(/\.back-top\s*\{\s*display:\s*grid/)
+    // Sits above the sticky action bar when one is on screen.
+    expect(phone).toMatch(/body:has\(\.mobile-bar\)\s*\.back-top/)
+  })
+
+  it('the scroll progress line is display-gated the same way', () => {
+    expect(block('\\.scroll-progress')).toMatch(/display:\s*none/)
+    expect(phone).toMatch(/\.scroll-progress\s*\{\s*display:\s*block/)
+  })
+
+  it('locks the page behind the open menu and dims the rest', () => {
+    expect(css).toMatch(/html\.nav-lock,\s*body\.nav-lock\s*\{\s*overflow:\s*hidden/)
+    expect(block('\\.mnav-backdrop')).toMatch(/position:\s*fixed/)
+    // The panel scrolls itself instead of chaining to the locked page.
+    expect(block('\\.mnav-panel')).toMatch(/overscroll-behavior:\s*contain/)
   })
 })

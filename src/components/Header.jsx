@@ -18,13 +18,23 @@ export default function Header() {
   const panelId = useId()
   const panelRef = useRef(null)
   const toggleRef = useRef(null)
+  const progressRef = useRef(null)
 
   useEffect(() => {
     setOpen(false)
   }, [pathname])
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8)
+    const onScroll = () => {
+      setScrolled(window.scrollY > 8)
+      // Phone-only reading progress (display-gated in CSS): scaled straight
+      // onto the element so scrolling never re-renders the header tree.
+      const bar = progressRef.current
+      if (bar) {
+        const max = document.documentElement.scrollHeight - window.innerHeight
+        bar.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`
+      }
+    }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -32,6 +42,14 @@ export default function Header() {
 
   useEffect(() => {
     if (!open) return undefined
+    // Lock the page behind the panel. The backdrop's touch-action also blocks
+    // iOS momentum scrolling, which overflow: hidden on the root misses.
+    document.documentElement.classList.add('nav-lock')
+    // Growing past the hamburger breakpoint while open would strand the
+    // panel behind a hidden toggle — close it outright instead.
+    const onResize = () => {
+      if (window.innerWidth > 1160) setOpen(false)
+    }
     const onKey = (e) => {
       if (e.key === 'Escape') {
         setOpen(false)
@@ -43,9 +61,12 @@ export default function Header() {
       setOpen(false)
     }
     window.addEventListener('keydown', onKey)
+    window.addEventListener('resize', onResize)
     document.addEventListener('pointerdown', onPointerDown)
     return () => {
+      document.documentElement.classList.remove('nav-lock')
       window.removeEventListener('keydown', onKey)
+      window.removeEventListener('resize', onResize)
       document.removeEventListener('pointerdown', onPointerDown)
     }
   }, [open])
@@ -70,6 +91,13 @@ export default function Header() {
         </div>
       </div>
 
+      {/* Dimmed layer behind the open panel: below the sticky header
+          (z-index 60), so the bar and its text keep their real contrast
+          while everything behind the panel darkens. aria-hidden, with
+          Escape/toggle/outside-tap for dismissal. */}
+      {open ? (
+        <div className="mnav-backdrop" onClick={() => setOpen(false)} aria-hidden="true" />
+      ) : null}
       <header className={`header ${scrolled ? 'scrolled' : ''}`.trim()}>
         <div className="container header-inner">
           {/* No aria-label: the visible wordmark IS the link's accessible name.
@@ -140,6 +168,7 @@ export default function Header() {
             </nav>
           ) : null}
         </div>
+        <div className="scroll-progress" ref={progressRef} aria-hidden="true" />
       </header>
     </>
   )
