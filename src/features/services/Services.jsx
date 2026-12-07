@@ -33,6 +33,15 @@ export default function Services() {
                 </Link>
               </article>
             ))}
+            {/* The homepage's sixth container, in the same closing slot:
+                the catch-all for readers who don't yet know which
+                service fits. */}
+            <article className="card service-card-primary">
+              <h3>Not sure which service you need?</h3>
+              <Link to="/contact" className="service-card-link">
+                Talk to our team <span aria-hidden="true">→</span>
+              </Link>
+            </article>
           </div>
         </div>
       </section>

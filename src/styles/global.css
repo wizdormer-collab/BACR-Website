@@ -1287,13 +1287,21 @@ blockquote.quote span {
   gap: clamp(18px, 2.4vw, 24px);
 }
 
-/* Five cards: the last (odd) card spans two columns so the final row fills
-   instead of leaving a hole — 2-up from 584px, 3-up from 888px (the 1160px
-   container can never fit four 280px columns, so 3-up is the desktop max). */
-@media (min-width: 584px) {
-  .services-index-grid > .card:last-child:nth-child(odd) {
-    grid-column: span 2;
-  }
+/* Six cards now: 2-up from 584px, 3-up from 888px, and the final row
+   always fills (the 1160px container can never fit four 280px columns,
+   so 3-up is the desktop max). */
+/* The sixth container is the homepage's solid catch-all. `.card` is
+   declared later in this file and would paint it white (and leave the
+   white heading invisible), so re-assert the indigo treatment here,
+   where it wins by order and specificity. */
+.services-index-grid > .service-card-primary {
+  background: var(--indigo);
+  border-color: var(--indigo);
+}
+
+.services-index-grid > .service-card-primary h3,
+.services-index-grid > .service-card-primary .service-card-link {
+  color: #fff;
 }
 
 .icon-tile {
