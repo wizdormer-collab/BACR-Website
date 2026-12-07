@@ -900,6 +900,12 @@ body.nav-lock {
   text-underline-offset: 4px;
 }
 
+/* Phone-only slideshow chrome for the services rail (dots + pause
+   toggle): hidden by default, shown in the 680px block with the rail. */
+.rail-controls {
+  display: none;
+}
+
 /* ---------- Process ---------- */
 /* Single column: the landing page dropped the intro paragraph, so the
    headline no longer shares this row with a second column. */
@@ -2238,23 +2244,22 @@ a.contact-item:hover .ci-value {
     height: 220px;
   }
 
-  /* The reassurance bar keeps the desktop three-across band on a
-     phone — the same cells and vertical rules — with the icon stacked
-     above its label so each phrase gets the full column (the longest
-     word, "Multidisciplinary", is 104px at the 13px label floor). */
+  /* The reassurance bar stacks into full-width rows on a phone — icon
+     left, each label on one line. The three-across cells forced "One
+     coordinator, one plan" onto three ragged lines at the 13px floor;
+     horizontal rules replace the vertical cell dividers. */
   .trust-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: 1fr;
   }
 
   .trust-item {
-    flex-direction: column;
-    align-items: stretch;
-    padding: 18px 2px;
-    overflow-wrap: break-word;
+    padding: 16px 0;
   }
 
   .trust-item + .trust-item {
-    padding-left: 2px;
+    padding-left: 0;
+    border-top: 1px solid var(--line);
+    border-left: 0;
   }
 
   /* Section rhythm comes from --section-y (48px floor); no re-assert. */
@@ -2267,10 +2272,85 @@ a.contact-item:hover .ci-value {
     font-size: 16px;
   }
 
-  /* Single-column services and stacked audience cards on phones. */
-  .service-grid,
+  /* Stacked audience cards on phones. */
   .audience-grid {
     grid-template-columns: 1fr;
+  }
+
+  /* Services become a swipeable slideshow on phones: one card at 80%
+     with a peek of the next, scroll-snapped, auto-advancing every 3s
+     while the reader is idle (ServicesSection in Home.jsx). Desktop
+     keeps the three-up grid; the old always-on side-scroller stays gone. */
+  .service-grid {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .service-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .service-card {
+    flex: 0 0 80%;
+    scroll-snap-align: start;
+  }
+
+  .rail-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-top: 18px;
+  }
+
+  .rail-dots {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* 28px hit area (WCAG AA target) around an 8px dot. */
+  .rail-dot {
+    display: grid;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    place-items: center;
+  }
+
+  .rail-dot::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--line-strong);
+    transition: background 0.16s ease, transform 0.16s ease;
+  }
+
+  .rail-dot.active::after {
+    background: var(--indigo);
+    transform: scale(1.4);
+  }
+
+  .rail-toggle {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: #fff;
+    color: var(--navy);
+    cursor: pointer;
+    place-items: center;
   }
 
   .process-grid,
@@ -2516,20 +2596,12 @@ a.contact-item:hover .ci-value {
     line-height: 1.4;
   }
 
-  /* Micro-labels: still labels, floored at 13px. The trust labels sit
-     here now that the strip is three-across on a phone: at 16.5px the
-     longest phrase couldn't fit its column. */
+  /* Micro-labels: still labels, floored at 13px. The trust labels keep
+     the base 15px — each now gets a full-width row on a phone. */
   .kicker,
-  .quote strong,
-  .trust-item strong {
+  .quote strong {
     font-size: 13px;
     line-height: 1.5;
-  }
-
-  /* Tightened just enough that the longest phrase keeps clear of the
-     divider in the 360px three-across band. */
-  .trust-item strong {
-    letter-spacing: -0.02em;
   }
 
   /* Contact-info labels missed the earlier micro-label floor: 10.5px
@@ -2631,11 +2703,11 @@ a.contact-item:hover .ci-value {
     padding-bottom: 20px;
   }
 
-  /* The strip stacks its two facts on narrow phones. */
-  .top-strip-inner {
-    justify-content: flex-start;
-    gap: 2px 14px;
-    padding-block: 8px;
+  /* The location/call strip is hidden on phones: the sticky action bar
+     already carries Call, the address repeats in the footer, and the
+     stacked facts ate ~70px above the fold. The copy stays in the DOM. */
+  .top-strip {
+    display: none;
   }
 
   /* Sticky call bar, plus footer clearance so it never covers the last

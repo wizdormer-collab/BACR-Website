@@ -108,6 +108,13 @@ const paths = {
       <path d="M5.5 11.5 12 5l6.5 6.5" />
     </>
   ),
+  pause: (
+    <>
+      <rect x="7" y="5" width="3.5" height="14" rx="1" />
+      <rect x="13.5" y="5" width="3.5" height="14" rx="1" />
+    </>
+  ),
+  play: <path d="M8 5.5v13l11-6.5z" />,
 }
 
 export default function Icon({ name, size = 22, strokeWidth = 1.8, className = '', ...rest }) {

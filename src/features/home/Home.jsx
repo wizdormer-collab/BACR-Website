@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import usePageTitle from '../../lib/usePageTitle.js'
 import CtaBand from '../../components/CtaBand.jsx'
@@ -91,6 +92,66 @@ function ReassuranceBar() {
 }
 
 function ServicesSection() {
+  const railRef = useRef(null)
+  const [active, setActive] = useState(0)
+  const [paused, setPaused] = useState(false)
+
+  // Phone-only slideshow (CSS gates the rail to <=680px): every scroll —
+  // a user's swipe or the auto-advance itself — resets a 3s timer, so the
+  // rail only moves on its own once the reader has been idle for 3s.
+  // Reduced-motion readers, hidden tabs and the desktop grid (nothing to
+  // advance) never arm the timer; resize re-checks via the same schedule.
+  useEffect(() => {
+    const rail = railRef.current
+    if (!rail) return undefined
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let timer = 0
+
+    const schedule = () => {
+      window.clearTimeout(timer)
+      if (paused || reduce.matches || document.hidden) return
+      if (rail.scrollWidth <= rail.clientWidth + 1) return
+      timer = window.setTimeout(() => {
+        const s = railStep(rail)
+        if (s <= 0) return
+        const next = Math.round(rail.scrollLeft / s) * s + s
+        const wrap = next > rail.scrollWidth - rail.clientWidth + 1
+        // The wrap jumps instantly — a smooth flight back across five
+        // cards reads as a glitch.
+        rail.scrollTo({ left: wrap ? 0 : next, behavior: wrap ? 'auto' : 'smooth' })
+        schedule()
+      }, 3000)
+    }
+
+    const onScroll = () => {
+      const s = railStep(rail)
+      const i = s > 0 ? Math.round(rail.scrollLeft / s) : 0
+      setActive((prev) => (prev === i ? prev : i))
+      schedule()
+    }
+
+    rail.addEventListener('scroll', onScroll, { passive: true })
+    document.addEventListener('visibilitychange', schedule)
+    window.addEventListener('resize', schedule)
+    schedule()
+    return () => {
+      window.clearTimeout(timer)
+      rail.removeEventListener('scroll', onScroll)
+      document.removeEventListener('visibilitychange', schedule)
+      window.removeEventListener('resize', schedule)
+    }
+  }, [paused])
+
+  const goTo = (i) => {
+    const rail = railRef.current
+    const s = rail ? railStep(rail) : 0
+    if (s <= 0) return
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    rail.scrollTo({ left: i * s, behavior: reduce ? 'auto' : 'smooth' })
+  }
+
+  const slideCount = services.items.length + 1
+
   return (
     <section className="section" id="services">
       <div className="container">
@@ -99,7 +160,7 @@ function ServicesSection() {
           <h2>{services.headline}</h2>
         </div>
 
-        <div className="service-grid">
+        <div className="service-grid" ref={railRef}>
           {/* Five PRD services as cards, each led by a tinted icon tile.
               No ordinals: services aren't a sequence, and the process
               section already owns the numbered-list treatment. */}
@@ -122,9 +183,44 @@ function ServicesSection() {
             </Link>
           </article>
         </div>
+
+        {/* Phone-only slideshow chrome (display-gated with the rail):
+            dots jump between cards, the toggle pauses the 3s auto-advance. */}
+        <div className="rail-controls">
+          <div className="rail-dots">
+            {Array.from({ length: slideCount }, (_, i) => (
+              <button
+                key={i}
+                type="button"
+                className={`rail-dot${i === active ? ' active' : ''}`}
+                aria-label={`Go to slide ${i + 1}`}
+                aria-current={i === active ? 'true' : undefined}
+                onClick={() => goTo(i)}
+              />
+            ))}
+          </div>
+          <button
+            type="button"
+            className="rail-toggle"
+            aria-label={paused ? 'Play slideshow' : 'Pause slideshow'}
+            aria-pressed={paused}
+            onClick={() => setPaused((p) => !p)}
+          >
+            <Icon name={paused ? 'play' : 'pause'} size={18} />
+          </button>
+        </div>
       </div>
     </section>
   )
+}
+
+// One card plus one gap, in px — the rail's snap step. Every slide shares
+// the same 80% basis, so scrollLeft is always a multiple of this.
+function railStep(rail) {
+  const first = rail.firstElementChild
+  if (!first) return 0
+  const gap = parseFloat(getComputedStyle(rail).columnGap) || 0
+  return first.getBoundingClientRect().width + gap
 }
 
 function HowItWorksSection() {

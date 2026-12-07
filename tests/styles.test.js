@@ -113,7 +113,7 @@ describe('Calm Clinic home art direction', () => {
     expect(css).not.toContain('approach-row')
   })
 
-  it('services are a three-up card grid, not a side-scroller', () => {
+  it('services are a three-up card grid on desktop, a snap rail on phones', () => {
     expect(block('\\.service-grid')).toMatch(
       /grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)/,
     )
@@ -121,7 +121,12 @@ describe('Calm Clinic home art direction', () => {
     expect(css).not.toContain('service-num')
     expect(css).not.toContain('mini-list')
     expect(css).not.toContain('service-track')
-    expect(css).not.toContain('scroll-snap-type')
+    // The old always-on side-scroller stays gone: snapping lives only in
+    // the 680px block, where the rail is user-swipeable with a 3s
+    // auto-advance (Home.jsx ServicesSection).
+    const phone = mediaBlock('@media (max-width: 680px)')
+    expect(phone).toContain('scroll-snap-type')
+    expect(css.match(/scroll-snap-type/g)).toHaveLength(1)
   })
 
   it('the trust strip is a three-column band with centred pairs', () => {
@@ -210,5 +215,23 @@ describe('phone-only chrome never leaks onto desktop', () => {
     expect(block('\\.mnav-backdrop')).toMatch(/position:\s*fixed/)
     // The panel scrolls itself instead of chaining to the locked page.
     expect(block('\\.mnav-panel')).toMatch(/overscroll-behavior:\s*contain/)
+  })
+
+  it('hides the location/call strip on phones', () => {
+    // The sticky bar carries Call below680px; the address repeats in the
+    // footer. The copy itself stays in the DOM (content pins).
+    expect(phone).toMatch(/\.top-strip\s*\{\s*display:\s*none/)
+  })
+
+  it('stacks the reassurance labels into full-width rows', () => {
+    expect(phone).toMatch(/\.trust-grid\s*\{\s*grid-template-columns:\s*1fr/)
+    // Horizontal rules between rows replace the three-across dividers.
+    expect(phone).toMatch(/\.trust-item \+ \.trust-item\s*\{[^}]*border-top/)
+  })
+
+  it('gates the services slideshow controls to phones with the rail', () => {
+    expect(block('\\.rail-controls')).toMatch(/display:\s*none/)
+    expect(phone).toMatch(/\.rail-controls\s*\{\s*display:\s*flex/)
+    expect(phone).toMatch(/\.service-card\s*\{\s*flex:\s*0 0 80%/)
   })
 })

@@ -209,6 +209,16 @@ describe('home art direction — Calm Clinic structure', () => {
     expect(render('/')).toContain('aria-label="Back to top"')
   })
 
+  it('ships the phone slideshow controls for the service rail', () => {
+    // Six slides (five services + the catch-all card), dots to jump, and
+    // a pause toggle for the 3s auto-advance.
+    const home = render('/')
+    // The trailing [ "] keeps the `rail-dots` wrapper out of the count.
+    expect(home.match(/class="rail-dot[ "]/g) || []).toHaveLength(6)
+    expect(home).toContain('aria-label="Go to slide 1"')
+    expect(home).toContain('aria-label="Pause slideshow"')
+  })
+
   it('uses labelled, honestly-attributed placeholder photography', () => {
     const home = render('/')
     for (const photo of [
