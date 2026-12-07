@@ -1414,6 +1414,15 @@ blockquote.quote span {
   margin-bottom: 26px;
 }
 
+/* Two-up: pin the mark to the container's right edge, mirroring how it
+   sat flush left before the columns swapped. Below the split breakpoint
+   it stacks under the copy and stays left-aligned. */
+@media (min-width: 961px) {
+  .about-logo {
+    margin-left: auto;
+  }
+}
+
 .feature-list {
   border-top: 1px solid var(--line-strong);
 }

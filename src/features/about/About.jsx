@@ -15,15 +15,6 @@ export default function About() {
         <div className="container">
           <div className="split">
             <div>
-              <img
-                src={logo}
-                alt="BACR logo"
-                className="about-logo"
-                width={480}
-                height={382}
-              />
-            </div>
-            <div>
               {about.paragraphs.map((text) => (
                 <p key={text.slice(0, 24)} className="text-muted">
                   {text}
@@ -34,6 +25,15 @@ export default function About() {
                 <br />
                 {about.goal}
               </blockquote>
+            </div>
+            <div>
+              <img
+                src={logo}
+                alt="BACR logo"
+                className="about-logo"
+                width={480}
+                height={382}
+              />
             </div>
           </div>
         </div>
