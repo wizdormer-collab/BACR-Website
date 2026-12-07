@@ -201,8 +201,9 @@ describe('phone-only chrome never leaks onto desktop', () => {
   it('back-to-top is hidden by default and shown in the 680px block', () => {
     expect(block('\\.back-top')).toMatch(/display:\s*none/)
     expect(phone).toMatch(/\.back-top\s*\{\s*display:\s*grid/)
-    // Sits above the sticky action bar when one is on screen.
-    expect(phone).toMatch(/body:has\(\.mobile-bar\)\s*\.back-top/)
+    // The sticky action bar was removed by request: no :has(.mobile-bar)
+    // offsets remain, so the button keeps its base bottom inset.
+    expect(css).not.toContain('mobile-bar')
   })
 
   it('the scroll progress line is display-gated the same way', () => {

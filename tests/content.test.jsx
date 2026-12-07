@@ -190,17 +190,16 @@ describe('home art direction — Calm Clinic structure', () => {
     expect(home).toContain('Call or WhatsApp:')
     expect(home).toContain('[phone]')
     expect(home).toContain('[opening hours]')
-    // Phone-only sticky action bar, rendered by App for every route except
-    // the two conversion pages (/book, /contact).
-    expect(home).toContain('class="mobile-bar"')
-    expect(home).toMatch(/class="mobile-bar"[\s\S]{0,300}Call/)
+    // The phone-only sticky action bar (Call + Book an Assessment) was
+    // removed by request: no route may ship it again.
+    expect(home).not.toContain('class="mobile-bar"')
   })
 
-  it('carries the phone chrome on inner pages, not on the conversion pages', () => {
-    // The sticky bar moved from Home to App: Call + Book an Assessment
-    // follow the reader everywhere except the pages that ARE those actions.
-    expect(render('/services')).toContain('class="mobile-bar"')
-    expect(render('/about')).toContain('class="mobile-bar"')
+  it('keeps the sticky bar off every page and still ships back-to-top', () => {
+    // The fixed Call + Book an Assessment strip was removed by request;
+    // nothing renders it on any route, conversion pages included.
+    expect(render('/services')).not.toContain('class="mobile-bar"')
+    expect(render('/about')).not.toContain('class="mobile-bar"')
     expect(render('/book')).not.toContain('class="mobile-bar"')
     expect(render('/contact')).not.toContain('class="mobile-bar"')
     // Back-to-top ships in every page's HTML; CSS gates it to phones and

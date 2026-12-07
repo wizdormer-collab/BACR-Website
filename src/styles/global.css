@@ -2015,33 +2015,9 @@ a.contact-item:hover .ci-value {
   line-height: 1.5;
 }
 
-/* ---------- Mobile sticky action bar ---------- */
-/* Fixed to the bottom on phones only (rendered by Home): Call + Book an
-   Assessment at 48px each. The footer's matching bottom padding lives in
-   the 680px block below, so desktop spacing is untouched. */
-.mobile-bar {
-  position: fixed;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 90;
-  display: none;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 10px;
-  padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom, 0px));
-  border-top: 1px solid var(--line);
-  background: #fff;
-  box-shadow: 0 -8px 24px rgba(22, 9, 88, 0.12);
-}
-
-.mobile-bar .btn {
-  width: 100%;
-}
-
 /* ---------- Back to top (phones) ---------- */
 /* Fades in past 600px (BackToTop.jsx toggles .show). Hidden entirely above
-   the 680px block below, where it becomes a 44px circle — and lifts above
-   the sticky action bar when one is on screen (same :has the footer uses).
+   the 680px block below, where it becomes a 44px circle at the base inset.
    The jump follows the sheet's scroll-behavior: smooth. */
 .back-top {
   position: fixed;
@@ -2667,29 +2643,22 @@ a.contact-item:hover .ci-value {
     padding-bottom: 20px;
   }
 
-  /* The location/call strip is hidden on phones: the sticky action bar
-     already carries Call, the address repeats in the footer, and the
-     stacked facts ate ~70px above the fold. The copy stays in the DOM. */
+  /* The location/call strip is hidden on phones: the address repeats in
+     the footer and the stacked facts ate ~70px above the fold. The copy
+     stays in the DOM. */
   .top-strip {
     display: none;
-  }
-
-  /* Sticky call bar, plus footer clearance so it never covers the last
-     line of the footer. */
-  .mobile-bar {
-    display: grid;
-  }
-
-  body:has(.mobile-bar) .footer {
-    padding-bottom: 104px;
   }
 
   .back-top {
     display: grid;
   }
 
-  body:has(.mobile-bar) .back-top {
-    bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+  /* Back-to-top rests at its base inset now that the sticky action bar
+     is gone; the footer keeps clearance so the circle never lands on the
+     attribution line at full scroll (its top edge sits at 64px). */
+  .footer {
+    padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
   }
 
   .scroll-progress {
