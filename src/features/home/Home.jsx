@@ -94,20 +94,27 @@ function ReassuranceBar() {
 function ServicesSection() {
   const railRef = useRef(null)
 
-  // Phone-only slideshow (CSS gates the rail to <=680px): every scroll —
-  // a user's swipe or the auto-advance itself — resets a 3s timer, so the
-  // rail only moves on its own once the reader has been idle for 3s.
+  // Phone-only slideshow (CSS gates the rail to <=680px): the timer arms
+  // only once the rail has actually scrolled into view — before that the
+  // reader hasn't reached the section, so nothing moves on its own. Once
+  // visible, every scroll — a user's swipe or the auto-advance itself —
+  // resets a 3s timer, so the rail only moves while the reader has been
+  // idle for 3s; scrolling the section away stops it until they return.
   // No controls by request: it just glides. Reduced-motion readers,
   // hidden tabs and the desktop grid (nothing to advance) never arm the
-  // timer; resize re-checks via the same schedule.
+  // timer; without IntersectionObserver (jsdom, old browsers) it behaves
+  // as before and arms on arrival. Resize re-checks via the same schedule.
   useEffect(() => {
     const rail = railRef.current
     if (!rail) return undefined
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
     let timer = 0
+    // Gate: false until the rail is (back) inside the viewport.
+    let visible = false
 
     const schedule = () => {
       window.clearTimeout(timer)
+      if (!visible) return
       if (reduce.matches || document.hidden) return
       if (rail.scrollWidth <= rail.clientWidth + 1) return
       timer = window.setTimeout(() => {
@@ -120,6 +127,24 @@ function ServicesSection() {
       }, 3000)
     }
 
+    // First glimpse of the rail starts the show; leaving the viewport
+    // clears the timer (a glide already in flight finishes, but its
+    // reschedule finds the gate closed).
+    const io =
+      'IntersectionObserver' in window
+        ? new IntersectionObserver(
+            (entries) => {
+              for (const entry of entries) {
+                visible = entry.isIntersecting
+                schedule()
+              }
+            },
+            { threshold: 0.25 },
+          )
+        : null
+    if (io) io.observe(rail)
+    else visible = true
+
     // A touch mid-glide hands control straight back to the reader.
     const onTakeover = () => cancelTween(rail)
 
@@ -131,6 +156,7 @@ function ServicesSection() {
     return () => {
       window.clearTimeout(timer)
       cancelTween(rail) // unmounting also stops any glide in flight
+      io?.disconnect()
       rail.removeEventListener('scroll', schedule)
       rail.removeEventListener('pointerdown', onTakeover)
       document.removeEventListener('visibilitychange', schedule)
