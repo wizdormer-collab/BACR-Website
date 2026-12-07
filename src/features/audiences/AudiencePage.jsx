@@ -8,7 +8,7 @@ import adultsPhoto from '../../assets/home/adults-session.webp'
 const PHOTOS = {
   'For Children': {
     src: childrenPhoto,
-    alt: 'A parent and child playing together',
+    alt: 'A smiling girl sitting on an examination table holding a yellow balloon',
     w: 1200,
     h: 1455,
   },

@@ -161,7 +161,7 @@ const AUDIENCES = [
   {
     data: children,
     photo: childrenPhoto,
-    alt: 'A parent and child playing together',
+    alt: 'A smiling girl sitting on an examination table holding a yellow balloon',
     w: 1200,
     h: 1455,
   },
