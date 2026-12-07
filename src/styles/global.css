@@ -2185,6 +2185,9 @@ a.contact-item:hover .ci-value {
 
   .hero {
     padding-top: 44px;
+    /* The photo runs straight into the reassurance bar below — no page
+       gap before the "Children and adults" rows. */
+    padding-bottom: 0;
   }
 
   /* --step-h1 floors at 40px on its own; no smaller re-assert here. */
@@ -2225,7 +2228,9 @@ a.contact-item:hover .ci-value {
 
   .hero-photo {
     height: clamp(300px, 92vw, 440px);
-    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    /* Square at the bottom: it now meets the reassurance bar edge to
+       edge, and the 24px notches would read as gaps against the band. */
+    border-radius: 0;
     -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 56px);
     mask-image: linear-gradient(to bottom, transparent 0, #000 56px);
   }
@@ -2234,22 +2239,36 @@ a.contact-item:hover .ci-value {
     object-position: center 8%;
   }
 
-  /* The reassurance bar stacks into full-width rows on a phone — icon
-     left, each label on one line. The three-across cells forced "One
-     coordinator, one plan" onto three ragged lines at the 13px floor;
-     horizontal rules replace the vertical cell dividers. */
+  /* The reassurance band stays three-across on a phone — the desktop's
+     cells and vertical dividers, not stacked rows (reverted by request).
+     The grid bleeds to the screen edges so each cell keeps its full
+     120px; the 44px tile stacks above its label (beside it, the copy
+     could not share a cell without breaking words), and labels drop to
+     13px with tight tracking so "Multidisciplinary" and "One
+     coordinator," each hold one line and every label wraps to two. */
   .trust-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    /* The container's border-box already spans the viewport — dropping
+       its side padding is what bleeds the columns edge to edge. */
+    padding-inline: 0;
   }
 
   .trust-item {
-    padding: 16px 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 20px 4px 20px 16px;
+    text-align: center;
   }
 
   .trust-item + .trust-item {
-    padding-left: 0;
-    border-top: 1px solid var(--line);
-    border-left: 0;
+    padding-left: 8px;
+    border-left: 1px solid var(--line);
+  }
+
+  .trust-item strong {
+    font-size: 13px;
+    letter-spacing: -0.02em;
   }
 
   /* Section rhythm comes from --section-y (48px floor); no re-assert. */
@@ -2350,6 +2369,10 @@ a.contact-item:hover .ci-value {
 
   .cta-referral {
     justify-self: start;
+    /* One row on a phone: at 15px the label plus its arrow ran to two
+       rows in the 320px column at 360px. 14px keeps the weight and
+       measures ~306px — one line with slack to spare. */
+    font-size: 14px;
   }
 
   /* Explore and More sit side by side even on a phone — stacked they
