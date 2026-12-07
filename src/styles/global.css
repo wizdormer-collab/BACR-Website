@@ -2239,44 +2239,50 @@ a.contact-item:hover .ci-value {
     object-position: center 8%;
   }
 
-  /* The reassurance band stays three-across on a phone — the desktop's
-     cells and vertical dividers, not stacked rows (reverted by request).
-     The grid bleeds to the screen edges so each cell keeps its full
-     120px; the tile stacks above its label (beside it, the copy could
-     not share a cell without breaking words). The polish pass: taller
-     symmetric padding for the centre, a 48px tile so the tint reads on
-     white, and 13px labels with slight tracking/leading loosened so
-     "Multidisciplinary" and "One coordinator," each hold one line and
-     every label wraps to two. */
+  /* The reassurance band becomes a discrete card on a phone: inset to
+     the content gutter so its edges line up with the section column
+     below, hairline border on three sides (the photo meets its top
+     edge flush, so no rule there) and the bottom corners rounded at
+     --radius-lg so it reads as a card on the lavender page. Inside it
+     keeps the desktop's three cells with vertical dividers — not
+     stacked rows (reverted by request). The card leaves ~318px of
+     content at 360, so each cell is ~106px: the 48px tile stacks above
+     its label (side by side cannot share a cell without breaking
+     words), and labels hold the 13px floor with -0.04em tracking — the
+     longest line, "One coordinator,", measures ~101px, so every label
+     still wraps to two even lines with ~3px to the dividers at 360. */
   .trust-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    /* The container's border-box already spans the viewport — dropping
-       its side padding is what bleeds the columns edge to edge. */
+    /* The card's margin provides the inset; dropping the container's
+       side padding lets the three cells span the card edge to edge. */
     padding-inline: 0;
   }
 
-  /* The photo now meets the band edge to edge, so the desktop's
-     hairline would only print a seam across the photo's last row; the
-     bottom rule stays to part the white band from the page below. */
+  /* The card: inset to the gutter (edges align with the content
+     column), border on three sides — no top rule, the photo meets it
+     flush — rounded bottom corners. The full-bleed photo above
+     overhangs the card by the gutter on each side. */
   .trust {
+    margin-inline: var(--gutter);
     border-top: 0;
+    border-right: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
   }
 
   .trust-item {
     flex-direction: column;
     align-items: center;
     gap: 12px;
-    /* Symmetric padding keeps each stacked tile + label optically
-       centred in its cell (the old 16/4 split pulled cell one left),
-       and the taller band breathes under the photo instead of hugging
-       it. 4px a side leaves the longest line — "One coordinator," at
-       ~108px — inside the 112px inner width at 360. */
-    padding: 28px 4px;
+    /* No side padding: the centred stack sets its own distance to the
+       dividers (~3px for the longest line at 360), and the 28px block
+       keeps the card breathing under the photo. */
+    padding: 28px 0;
     text-align: center;
   }
 
   .trust-item + .trust-item {
-    padding-left: 4px;
+    padding-left: 0;
     border-left: 1px solid var(--line);
   }
 
@@ -2290,7 +2296,9 @@ a.contact-item:hover .ci-value {
 
   .trust-item strong {
     font-size: 13px;
-    letter-spacing: -0.01em;
+    /* -0.04em keeps "One coordinator," on one line inside the card's
+       106px cells at 360; the old -0.01em pushed it to three lines. */
+    letter-spacing: -0.04em;
     line-height: 1.35;
   }
 
