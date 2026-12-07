@@ -2242,10 +2242,12 @@ a.contact-item:hover .ci-value {
   /* The reassurance band stays three-across on a phone — the desktop's
      cells and vertical dividers, not stacked rows (reverted by request).
      The grid bleeds to the screen edges so each cell keeps its full
-     120px; the 44px tile stacks above its label (beside it, the copy
-     could not share a cell without breaking words), and labels drop to
-     13px with tight tracking so "Multidisciplinary" and "One
-     coordinator," each hold one line and every label wraps to two. */
+     120px; the tile stacks above its label (beside it, the copy could
+     not share a cell without breaking words). The polish pass: taller
+     symmetric padding for the centre, a 48px tile so the tint reads on
+     white, and 13px labels with slight tracking/leading loosened so
+     "Multidisciplinary" and "One coordinator," each hold one line and
+     every label wraps to two. */
   .trust-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     /* The container's border-box already spans the viewport — dropping
@@ -2253,22 +2255,43 @@ a.contact-item:hover .ci-value {
     padding-inline: 0;
   }
 
+  /* The photo now meets the band edge to edge, so the desktop's
+     hairline would only print a seam across the photo's last row; the
+     bottom rule stays to part the white band from the page below. */
+  .trust {
+    border-top: 0;
+  }
+
   .trust-item {
     flex-direction: column;
     align-items: center;
-    gap: 10px;
-    padding: 20px 4px 20px 16px;
+    gap: 12px;
+    /* Symmetric padding keeps each stacked tile + label optically
+       centred in its cell (the old 16/4 split pulled cell one left),
+       and the taller band breathes under the photo instead of hugging
+       it. 4px a side leaves the longest line — "One coordinator," at
+       ~108px — inside the 112px inner width at 360. */
+    padding: 28px 4px;
     text-align: center;
   }
 
   .trust-item + .trust-item {
-    padding-left: 8px;
+    padding-left: 4px;
     border-left: 1px solid var(--line);
+  }
+
+  /* A larger tile gives the pale brand tint more presence on white;
+     labels hold the 13px floor with slightly looser tracking and a
+     touch more leading so the two-line wraps read as pairs. */
+  .trust-icon {
+    width: 48px;
+    height: 48px;
   }
 
   .trust-item strong {
     font-size: 13px;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
+    line-height: 1.35;
   }
 
   /* Section rhythm comes from --section-y (48px floor); no re-assert. */
