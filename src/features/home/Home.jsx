@@ -116,9 +116,7 @@ function ServicesSection() {
         if (s <= 0) return
         const next = Math.round(rail.scrollLeft / s) * s + s
         const wrap = next > rail.scrollWidth - rail.clientWidth + 1
-        // The wrap jumps instantly — a smooth flight back across five
-        // cards reads as a glitch.
-        rail.scrollTo({ left: wrap ? 0 : next, behavior: wrap ? 'auto' : 'smooth' })
+        tweenRail(rail, wrap ? 0 : next)
         schedule()
       }, 3000)
     }
@@ -130,13 +128,19 @@ function ServicesSection() {
       schedule()
     }
 
+    // A touch mid-glide hands control straight back to the reader.
+    const onTakeover = () => cancelTween(rail)
+
     rail.addEventListener('scroll', onScroll, { passive: true })
+    rail.addEventListener('pointerdown', onTakeover, { passive: true })
     document.addEventListener('visibilitychange', schedule)
     window.addEventListener('resize', schedule)
     schedule()
     return () => {
       window.clearTimeout(timer)
+      cancelTween(rail) // pausing also stops any glide in flight
       rail.removeEventListener('scroll', onScroll)
+      rail.removeEventListener('pointerdown', onTakeover)
       document.removeEventListener('visibilitychange', schedule)
       window.removeEventListener('resize', schedule)
     }
@@ -147,7 +151,7 @@ function ServicesSection() {
     const s = rail ? railStep(rail) : 0
     if (s <= 0) return
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    rail.scrollTo({ left: i * s, behavior: reduce ? 'auto' : 'smooth' })
+    tweenRail(rail, i * s, reduce)
   }
 
   const slideCount = services.items.length + 1
@@ -221,6 +225,56 @@ function railStep(rail) {
   if (!first) return 0
   const gap = parseFloat(getComputedStyle(rail).columnGap) || 0
   return first.getBoundingClientRect().width + gap
+}
+
+// One eased glide for every programmatic move (auto-advance, dots, wrap).
+// Native smooth scroll + scroll-snap-type stutters mid-flight — measured
+// on this rail: a dead frame and a 34px/frame velocity jump — and its
+// easing varies by platform; the wrap used to be a hard teleport. The
+// tween turns snap off while it runs and restores it on landing, exactly
+// on a snap point so nothing yanks — or immediately if the reader takes
+// over (pointerdown cancels) or motion is reduced (instant, no tween).
+const TWEENS = new WeakMap()
+
+function easeInOutCubic(t) {
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
+}
+
+function cancelTween(rail) {
+  const handle = TWEENS.get(rail)
+  if (!handle) return
+  cancelAnimationFrame(handle.raf)
+  rail.style.scrollSnapType = ''
+  TWEENS.delete(rail)
+}
+
+function tweenRail(rail, target, instant = false) {
+  cancelTween(rail)
+  const from = rail.scrollLeft
+  const dist = target - from
+  if (Math.abs(dist) < 1) return
+  if (instant) {
+    rail.scrollLeft = target
+    return
+  }
+  // 400ms floor, ~0.35ms per pixel, 800ms ceiling for the long wrap.
+  const duration = Math.min(800, Math.max(400, 400 + Math.abs(dist) * 0.35))
+  const start = performance.now()
+  rail.style.scrollSnapType = 'none'
+  const handle = { raf: 0 }
+  TWEENS.set(rail, handle)
+  const step = (now) => {
+    const t = Math.min(1, (now - start) / duration)
+    rail.scrollLeft = from + dist * easeInOutCubic(t)
+    if (t < 1) {
+      handle.raf = requestAnimationFrame(step)
+    } else {
+      rail.scrollLeft = target
+      rail.style.scrollSnapType = ''
+      TWEENS.delete(rail)
+    }
+  }
+  handle.raf = requestAnimationFrame(step)
 }
 
 function HowItWorksSection() {
