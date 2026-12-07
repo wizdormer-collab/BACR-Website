@@ -2227,9 +2227,34 @@ a.contact-item:hover .ci-value {
     width: 100%;
   }
 
-  /* The brief's phone hero: a ~220px image under the stacked copy. */
+  /* The phone hero reads as one composition instead of copy stacked over
+     a boxed photo: the grid gap closes so the image starts right at the
+     buttons, and the photo's top edge dissolves into the page over the
+     first 56px — no seam, no frame, the text flows into the picture.
+     The photo bleeds to the screen edges (negative gutter margins land
+     exactly on the container border-box, so nothing overflows) and keeps
+     only its bottom radius, where the frame still shows against the page.
+     object-position drops to 8% so the crop window starts just above the
+     clinician's hair (16% of the source) — the dissolve ends before it,
+     and both faces (26-42%) plus the writing hand (58-78%) sit well
+     inside the opaque region. */
+  .hero-grid {
+    gap: 0;
+  }
+
+  .hero-visual {
+    margin-inline: calc(-1 * var(--gutter));
+  }
+
   .hero-photo {
-    height: 220px;
+    height: clamp(300px, 92vw, 440px);
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 56px);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 56px);
+  }
+
+  .hero-photo img {
+    object-position: center 8%;
   }
 
   /* The reassurance bar stacks into full-width rows on a phone — icon
