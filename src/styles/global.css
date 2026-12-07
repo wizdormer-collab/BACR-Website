@@ -797,17 +797,10 @@ footer[id] {
   align-items: center;
 }
 
-/* /about: let both columns run full height and pin the goal quote to the
-   bottom, so the short logo column no longer leaves a dead corner. */
-.split--top {
-  align-items: stretch;
-}
-.split--top > div {
-  display: flex;
-  flex-direction: column;
-}
-.split--top .quote {
-  margin-top: auto;
+/* Body copy stacks: p margins are reset globally, so sibling paragraphs
+   in a split column (about intro, families copy) need their own rhythm. */
+.split .text-muted + .text-muted {
+  margin-top: 14px;
 }
 
 /* ---------- Services grid (home) ---------- */
