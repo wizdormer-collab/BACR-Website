@@ -2217,14 +2217,15 @@ a.contact-item:hover .ci-value {
     font-size: 16px;
   }
 
-  .hero-actions {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-
+  /* The hero actions keep the desktop arrangement — two pills side by
+     side, natural widths, left-aligned — instead of stacking into
+     full-width slabs. 14px labels (the desktop's 15px minus one) with
+     tighter side padding fit both on one line down to 360px: measured
+     312px of the 320px row with the real font. min-height and the base
+     flex-wrap stay, so a longer label wraps instead of overflowing. */
   .hero-actions .btn {
-    width: 100%;
+    padding: 14px 14px;
+    font-size: 14px;
   }
 
   /* The phone hero reads as one composition instead of copy stacked over
