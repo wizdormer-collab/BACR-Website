@@ -209,14 +209,13 @@ describe('home art direction — Calm Clinic structure', () => {
     expect(render('/')).toContain('aria-label="Back to top"')
   })
 
-  it('ships the phone slideshow controls for the service rail', () => {
-    // Six slides (five services + the catch-all card), dots to jump, and
-    // a pause toggle for the 3s auto-advance.
+  it('ships the service rail without controls', () => {
+    // Slideshow controls (dots + pause) removed by request: the rail
+    // auto-advances on its own, so no buttons ship in the HTML.
     const home = render('/')
-    // The trailing [ "] keeps the `rail-dots` wrapper out of the count.
-    expect(home.match(/class="rail-dot[ "]/g) || []).toHaveLength(6)
-    expect(home).toContain('aria-label="Go to slide 1"')
-    expect(home).toContain('aria-label="Pause slideshow"')
+    expect(home).not.toContain('rail-dot')
+    expect(home).not.toContain('rail-toggle')
+    expect(home).not.toContain('Pause slideshow')
   })
 
   it('uses labelled, honestly-attributed placeholder photography', () => {
@@ -252,14 +251,14 @@ describe('home art direction — Calm Clinic structure', () => {
 })
 
 describe('care coordinator closing block', () => {
-  it('puts the clinicians note and pull quote under the coordinator list', () => {
+  it('puts the pull quote under the coordinator list', () => {
     const home = render('/')
     const list = home.indexOf('Understand your initial concerns')
-    const note = home.indexOf('Your clinicians remain responsible')
     const quote = home.indexOf('The clinicians own the clinical care')
     expect(list).toBeGreaterThan(-1)
-    expect(note).toBeGreaterThan(list)
-    expect(quote).toBeGreaterThan(note)
+    expect(quote).toBeGreaterThan(list)
+    // The clinical-responsibility disclaimer was removed by request.
+    expect(home).not.toContain('remain responsible for all clinical')
   })
 })
 

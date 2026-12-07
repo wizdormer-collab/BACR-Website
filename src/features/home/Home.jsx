@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import usePageTitle from '../../lib/usePageTitle.js'
 import CtaBand from '../../components/CtaBand.jsx'
@@ -93,14 +93,13 @@ function ReassuranceBar() {
 
 function ServicesSection() {
   const railRef = useRef(null)
-  const [active, setActive] = useState(0)
-  const [paused, setPaused] = useState(false)
 
   // Phone-only slideshow (CSS gates the rail to <=680px): every scroll —
   // a user's swipe or the auto-advance itself — resets a 3s timer, so the
   // rail only moves on its own once the reader has been idle for 3s.
-  // Reduced-motion readers, hidden tabs and the desktop grid (nothing to
-  // advance) never arm the timer; resize re-checks via the same schedule.
+  // No controls by request: it just glides. Reduced-motion readers,
+  // hidden tabs and the desktop grid (nothing to advance) never arm the
+  // timer; resize re-checks via the same schedule.
   useEffect(() => {
     const rail = railRef.current
     if (!rail) return undefined
@@ -109,7 +108,7 @@ function ServicesSection() {
 
     const schedule = () => {
       window.clearTimeout(timer)
-      if (paused || reduce.matches || document.hidden) return
+      if (reduce.matches || document.hidden) return
       if (rail.scrollWidth <= rail.clientWidth + 1) return
       timer = window.setTimeout(() => {
         const s = railStep(rail)
@@ -121,40 +120,23 @@ function ServicesSection() {
       }, 3000)
     }
 
-    const onScroll = () => {
-      const s = railStep(rail)
-      const i = s > 0 ? Math.round(rail.scrollLeft / s) : 0
-      setActive((prev) => (prev === i ? prev : i))
-      schedule()
-    }
-
     // A touch mid-glide hands control straight back to the reader.
     const onTakeover = () => cancelTween(rail)
 
-    rail.addEventListener('scroll', onScroll, { passive: true })
+    rail.addEventListener('scroll', schedule, { passive: true })
     rail.addEventListener('pointerdown', onTakeover, { passive: true })
     document.addEventListener('visibilitychange', schedule)
     window.addEventListener('resize', schedule)
     schedule()
     return () => {
       window.clearTimeout(timer)
-      cancelTween(rail) // pausing also stops any glide in flight
-      rail.removeEventListener('scroll', onScroll)
+      cancelTween(rail) // unmounting also stops any glide in flight
+      rail.removeEventListener('scroll', schedule)
       rail.removeEventListener('pointerdown', onTakeover)
       document.removeEventListener('visibilitychange', schedule)
       window.removeEventListener('resize', schedule)
     }
-  }, [paused])
-
-  const goTo = (i) => {
-    const rail = railRef.current
-    const s = rail ? railStep(rail) : 0
-    if (s <= 0) return
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    tweenRail(rail, i * s, reduce)
-  }
-
-  const slideCount = services.items.length + 1
+  }, [])
 
   return (
     <section className="section" id="services">
@@ -187,32 +169,6 @@ function ServicesSection() {
             </Link>
           </article>
         </div>
-
-        {/* Phone-only slideshow chrome (display-gated with the rail):
-            dots jump between cards, the toggle pauses the 3s auto-advance. */}
-        <div className="rail-controls">
-          <div className="rail-dots">
-            {Array.from({ length: slideCount }, (_, i) => (
-              <button
-                key={i}
-                type="button"
-                className={`rail-dot${i === active ? ' active' : ''}`}
-                aria-label={`Go to slide ${i + 1}`}
-                aria-current={i === active ? 'true' : undefined}
-                onClick={() => goTo(i)}
-              />
-            ))}
-          </div>
-          <button
-            type="button"
-            className="rail-toggle"
-            aria-label={paused ? 'Play slideshow' : 'Pause slideshow'}
-            aria-pressed={paused}
-            onClick={() => setPaused((p) => !p)}
-          >
-            <Icon name={paused ? 'play' : 'pause'} size={18} />
-          </button>
-        </div>
       </div>
     </section>
   )
@@ -227,7 +183,7 @@ function railStep(rail) {
   return first.getBoundingClientRect().width + gap
 }
 
-// One eased glide for every programmatic move (auto-advance, dots, wrap).
+// One eased glide for every programmatic move (auto-advance, wrap).
 // Native smooth scroll + scroll-snap-type stutters mid-flight — measured
 // on this rail: a dead frame and a 34px/frame velocity jump — and its
 // easing varies by platform; the wrap used to be a hard teleport. The
@@ -380,7 +336,6 @@ function CareCoordinator() {
           </div>
 
           <div className="coord-foot">
-            <p className="coord-note">{careCoordinator.note}</p>
             <PullQuote className="coord-quote" />
           </div>
         </div>

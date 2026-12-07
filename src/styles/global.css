@@ -900,12 +900,6 @@ body.nav-lock {
   text-underline-offset: 4px;
 }
 
-/* Phone-only slideshow chrome for the services rail (dots + pause
-   toggle): hidden by default, shown in the 680px block with the rail. */
-.rail-controls {
-  display: none;
-}
-
 /* ---------- Process ---------- */
 /* Single column: the landing page dropped the intro paragraph, so the
    headline no longer shares this row with a second column. */
@@ -1102,12 +1096,6 @@ body.nav-lock {
   gap: 12px 32px;
   padding-top: 24px;
   border-top: 1px solid var(--line);
-}
-
-.coord-note {
-  color: var(--muted);
-  font-size: 13.5px;
-  font-style: italic;
 }
 
 blockquote.coord-quote {
@@ -2300,59 +2288,6 @@ a.contact-item:hover .ci-value {
     scroll-snap-align: start;
   }
 
-  .rail-controls {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px;
-    margin-top: 18px;
-  }
-
-  .rail-dots {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-  }
-
-  /* 28px hit area (WCAG AA target) around an 8px dot. */
-  .rail-dot {
-    display: grid;
-    width: 28px;
-    height: 28px;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    cursor: pointer;
-    place-items: center;
-  }
-
-  .rail-dot::after {
-    content: '';
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--line-strong);
-    transition: background 0.16s ease, transform 0.16s ease;
-  }
-
-  .rail-dot.active::after {
-    background: var(--indigo);
-    transform: scale(1.4);
-  }
-
-  .rail-toggle {
-    display: grid;
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    border: 1px solid var(--line);
-    border-radius: 50%;
-    background: #fff;
-    color: var(--navy);
-    cursor: pointer;
-    place-items: center;
-  }
-
   .process-grid,
   .timeline {
     grid-template-columns: 1fr;
@@ -2415,13 +2350,16 @@ a.contact-item:hover .ci-value {
     justify-self: start;
   }
 
+  /* Explore and More sit side by side even on a phone — stacked they
+     pushed "Book an Assessment" far below the fold. The brand block
+     still spans the full width above them. */
   .footer-grid {
-    grid-template-columns: 1fr;
-    gap: 26px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px 18px;
   }
 
   .footer-brand-col {
-    grid-column: auto;
+    grid-column: 1 / -1;
   }
 
   .footer-brand-text strong {

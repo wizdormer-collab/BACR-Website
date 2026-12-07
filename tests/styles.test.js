@@ -229,9 +229,12 @@ describe('phone-only chrome never leaks onto desktop', () => {
     expect(phone).toMatch(/\.trust-item \+ \.trust-item\s*\{[^}]*border-top/)
   })
 
-  it('gates the services slideshow controls to phones with the rail', () => {
-    expect(block('\\.rail-controls')).toMatch(/display:\s*none/)
-    expect(phone).toMatch(/\.rail-controls\s*\{\s*display:\s*flex/)
+  it('gates the services slideshow to phones with the rail', () => {
+    // No controls by request — the rail just glides. The snap rail and
+    // its 80% cards live only in the 680px block.
     expect(phone).toMatch(/\.service-card\s*\{\s*flex:\s*0 0 80%/)
+    expect(css).not.toContain('rail-controls')
+    expect(css).not.toContain('rail-dot')
+    expect(css).not.toContain('rail-toggle')
   })
 })

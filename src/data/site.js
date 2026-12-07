@@ -283,7 +283,6 @@ export const careCoordinator = {
     'Support communication with you and your family',
     'Coordinate discharge and follow-up',
   ],
-  note: 'Your clinicians remain responsible for all clinical assessments and treatment decisions.',
   quote: 'The clinicians own the clinical care. The coordinator keeps the journey connected.',
 }
 
