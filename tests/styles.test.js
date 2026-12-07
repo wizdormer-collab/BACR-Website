@@ -224,10 +224,12 @@ describe('phone-only chrome never leaks onto desktop', () => {
     expect(phone).toMatch(/\.top-strip\s*\{\s*display:\s*none/)
   })
 
-  it('stacks the reassurance labels into full-width rows', () => {
-    expect(phone).toMatch(/\.trust-grid\s*\{\s*grid-template-columns:\s*1fr/)
-    // Horizontal rules between rows replace the three-across dividers.
-    expect(phone).toMatch(/\.trust-item \+ \.trust-item\s*\{[^}]*border-top/)
+  it('keeps the reassurance band three-across like the desktop', () => {
+    // Stacked rows were reverted by request: phones keep the PC's three
+    // cells with vertical dividers — tile over label, so each copy block
+    // wraps to two even lines instead of breaking words mid-cell.
+    expect(phone).toMatch(/\.trust-grid\s*\{\s*grid-template-columns:\s*repeat\(3/)
+    expect(phone).toMatch(/\.trust-item \+ \.trust-item\s*\{[^}]*border-left/)
   })
 
   it('gates the services slideshow to phones with the rail', () => {
