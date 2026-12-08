@@ -1,22 +1,28 @@
 import PageHero from '../../components/PageHero.jsx'
 import CtaBand from '../../components/CtaBand.jsx'
-import childrenPhoto from '../../assets/home/children-family.webp'
+import childrenPhoto from '../../assets/home/children-consultation.webp'
 import adultsPhoto from '../../assets/home/adults-session.webp'
 
-// One photo per audience page — the same honestly-attributed placeholders
-// the home cards use, each chosen to match the page's content.
+// One photo per audience page — honestly-attributed Pexels placeholders, each
+// chosen to match the page's content. The band is full-bleed and flush to the
+// page hero, so `pos` matters: the band's aspect ratio forces a vertical crop,
+// and these offsets keep both subjects' faces inside it at every width.
 const PHOTOS = {
   'For Children': {
     src: childrenPhoto,
-    alt: 'A smiling girl sitting on an examination table holding a yellow balloon',
-    w: 1200,
-    h: 1455,
+    alt: 'A child sitting beside a therapist during a consultation, holding a teddy bear',
+    w: 1600,
+    h: 1067,
+    // Top-anchored: the therapist's head sits 5% down the source, so this
+    // is the only offset that gives him headroom at every viewport width.
+    pos: 'center top',
   },
   'For Adults': {
     src: adultsPhoto,
     alt: 'A clinician treating an adult client during a rehabilitation session',
     w: 1200,
     h: 640,
+    pos: 'center 50%',
   },
 }
 
@@ -39,21 +45,24 @@ export default function AudiencePage({ data }) {
         subtitle={data.paragraphs[0]}
       />
 
+      {/* Full-bleed band flush against the page hero's base rule — the photo
+          is the page's opening stage, not a card floated in the text column. */}
+      {photo ? (
+        <figure className="page-figure">
+          <img
+            src={photo.src}
+            alt={photo.alt}
+            width={photo.w}
+            height={photo.h}
+            loading="lazy"
+            decoding="async"
+            style={{ objectPosition: photo.pos }}
+          />
+        </figure>
+      ) : null}
+
       <section className="section">
         <div className="container">
-          {photo ? (
-            <figure className="page-figure">
-              <img
-                src={photo.src}
-                alt={photo.alt}
-                width={photo.w}
-                height={photo.h}
-                loading="lazy"
-                decoding="async"
-              />
-            </figure>
-          ) : null}
-
           <div className="section-head">
             {bodyParagraphs.map((text) => (
               <p key={text.slice(0, 24)} className="text-muted">

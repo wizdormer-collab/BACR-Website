@@ -976,13 +976,21 @@ body.nav-lock {
   line-height: 1.58;
 }
 
-/* Inner-page photo band: the hero's 24px frame at section scale, sitting
-   at the top of the content container under the page hero. */
+/* Inner-page photo band: full-bleed and sitting flush on the page hero's
+   base rule, so the photo starts the page instead of floating in a frame
+   inside the text column.
+
+   The height tracks viewport width rather than being fixed: the band is
+   full-bleed, so a fixed height would crop a progressively taller slice out
+   of the photo as the viewport widens, until the subjects' faces fall out
+   of frame (at 1920 a 500px band shows only the top 417 of 1067 rows).
+   The 780px ceiling re-arms that limit only past ~2170px, where the band is
+   tall enough to compensate. Below ~720px the clamp bottoms out at the
+   photo's own ratio, so phones show it uncropped. */
 .page-figure {
   overflow: hidden;
-  height: clamp(220px, 30vw, 380px);
-  margin: 0 0 clamp(28px, 4vw, 44px);
-  border-radius: var(--radius-lg);
+  height: clamp(260px, 36vw, 780px);
+  margin: 0;
   background: var(--primary-mid);
 }
 
@@ -990,6 +998,7 @@ body.nav-lock {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 50%;
 }
 
 /* ---------- Audiences (home) ---------- */
