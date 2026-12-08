@@ -992,6 +992,8 @@ body.nav-lock {
   height: clamp(260px, 36vw, 780px);
   margin: 0;
   background: var(--primary-mid);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 56px);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 56px);
 }
 
 .page-figure img {

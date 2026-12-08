@@ -10,11 +10,13 @@ import adultsPhoto from '../../assets/home/adults-session.webp'
 const PHOTOS = {
   'For Children': {
     src: childrenPhoto,
-    alt: 'A child sitting beside a therapist during a consultation, holding a teddy bear',
+    alt: 'A child high-fiving a therapist during a consultation, seated between their parents',
     w: 1600,
     h: 1067,
-    // Top-anchored: the therapist's head sits 5% down the source, so this
-    // is the only offset that gives him headroom at every viewport width.
+    // Top-anchored: the therapist's hair starts ~21% down the source.
+    // Centering vertically (as the adults photo does) would crop his head at
+    // desktop widths and drop the parents into the band's 56px dissolve;
+    // anchoring to the top keeps every face clear of it at every width.
     pos: 'center top',
   },
   'For Adults': {
