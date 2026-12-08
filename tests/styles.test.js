@@ -92,16 +92,19 @@ describe('buttons keep their own foregrounds', () => {
 })
 
 describe('Calm Clinic home art direction', () => {
-  it('the hero pairs one large headline with one rounded consultation photo', () => {
+  it('the hero pairs one large headline with a photo that dissolves into the page', () => {
     const h1 = block('\\.hero h1')
     expect(h1).toMatch(/font-size:\s*var\(--step-h1\)/)
     expect(h1).toMatch(/font-weight:\s*800/)
     expect(h1).toMatch(/letter-spacing:\s*-1\.5px/)
     // The accent moved from an underline bar to the words themselves.
     expect(block('\\.hero h1 \\.hl')).toMatch(/color:\s*var\(--green-ink\)/)
-    // A 24px-radius frame at the brief's height, not a 4/5 portrait.
+    // The brief's height, not a 4/5 portrait — and no frame: the photo
+    // runs off the right edge with a 56px top dissolve, the phone's
+    // blend treatment, instead of the old 24px-radius panel.
     expect(block('\\.hero-photo')).toMatch(/height:\s*clamp\(320px/)
-    expect(block('\\.hero-photo')).toMatch(/border-radius:\s*var\(--radius-lg\)/)
+    expect(block('\\.hero-photo')).toMatch(/border-radius:\s*0/)
+    expect(block('\\.hero-photo')).toMatch(/mask-image:\s*linear-gradient\(to bottom/)
     expect(block('\\.hero-photo img')).toMatch(/object-fit:\s*cover/)
   })
 

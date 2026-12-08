@@ -710,23 +710,42 @@ body.nav-lock {
 .hero-visual {
   position: relative;
   min-width: 0;
+  /* Pull the photo off the right edge of the screen so it reads as part
+     of the page, not a panel sitting on it: the negative margin equals
+     the gap from the container's content edge to the viewport — the
+     gutter below --max, half the centre overflow above it. The grid
+     track itself is untouched, so the copy column never moves;
+     overflow-x: clip on the root absorbs the overshoot. The phone
+     block re-asserts its own full-bleed margins after this. */
+  margin-right: calc(-1 * ((100vw - min(100vw, var(--max))) / 2 + var(--gutter)));
 }
 
-/* Rounded 24px frame, fixed height instead of a 4/5 portrait: the brief
-   wants a calm landscape-leaning crop that doesn't eat the first screen. */
+/* No frame on desktop either: the photo runs off the right edge of the
+   screen and its top dissolves into the page over the first 56px — the
+   phone's blend treatment, so the image reads as part of the hero
+   rather than a rounded panel dropped on it. Fixed height instead of a
+   4/5 portrait: the brief wants a calm landscape-leaning crop that
+   doesn't eat the first screen. */
 .hero-photo {
   position: relative;
   overflow: hidden;
   height: clamp(320px, 34vw, 440px);
-  border-radius: var(--radius-lg);
+  border-radius: 0;
   background: var(--primary-mid);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 56px);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 56px);
 }
 
+/* 16% keeps the crop window low enough that the subjects' hair starts
+   below the 56px dissolve — at 32% the cover crop pulled the heads up
+   into the fade and the tops of both women went translucent. The phone
+   block picks its own 8% because its much shorter box needs a
+   different window to clear the same fade. */
 .hero-photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 32%;
+  object-position: center 16%;
 }
 
 /* ---------- Reassurance bar ---------- */
